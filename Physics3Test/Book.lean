@@ -23,6 +23,9 @@ open Lean Physics3
 @[book "cor:x"] theorem labelCor : True := trivial
 @[book "alg:euclid"] def labelAlg : Nat := 1
 @[book "exr:spring-period"] theorem labelExr : True := trivial
+@[book "law:gravitation"] theorem labelLaw : True := trivial
+@[book "mod:point-mass"] theorem labelMod : True := trivial
+@[book "der:oscillator-energy"] theorem labelDer : True := trivial
 
 /-- The attribute stores the label. -/
 example : True := by
@@ -34,23 +37,23 @@ example : True := by
       throwError "Nat.add has a label"
   trivial
 
-/-- error: `thm:Energy` is not a book label: write `kind:slug`, with a kind of def, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
+/-- error: `thm:Energy` is not a book label: write `kind:slug`, with a kind of law, mod, def, der, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
 #guard_msgs in
 @[book "thm:Energy"] theorem upperCase : True := trivial
 
-/-- error: `ex:energy` is not a book label: write `kind:slug`, with a kind of def, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
+/-- error: `ex:energy` is not a book label: write `kind:slug`, with a kind of law, mod, def, der, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
 #guard_msgs in
 @[book "ex:energy"] theorem unknownKind : True := trivial
 
-/-- error: `thm:` is not a book label: write `kind:slug`, with a kind of def, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
+/-- error: `thm:` is not a book label: write `kind:slug`, with a kind of law, mod, def, der, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
 #guard_msgs in
 @[book "thm:"] theorem emptySlug : True := trivial
 
-/-- error: `thm:-energy` is not a book label: write `kind:slug`, with a kind of def, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
+/-- error: `thm:-energy` is not a book label: write `kind:slug`, with a kind of law, mod, def, der, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
 #guard_msgs in
 @[book "thm:-energy"] theorem leadingHyphen : True := trivial
 
-/-- error: `energy-conservation` is not a book label: write `kind:slug`, with a kind of def, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
+/-- error: `energy-conservation` is not a book label: write `kind:slug`, with a kind of law, mod, def, der, thm, prop, lem, cor, alg, exr and a slug of lower case letters, digits and hyphens -/
 #guard_msgs in
 @[book "energy-conservation"] theorem noKind : True := trivial
 

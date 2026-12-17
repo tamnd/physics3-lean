@@ -37,7 +37,8 @@ letter of the shelf, and prerequisites that are volumes of the file, and the gra
 The file lists all volumes of the roadmap, also those with no Lean yet. A volume has a library when
 `lakefile.toml` has a library block for it. Then it also has a root file and a folder, and the root
 file imports each module of the folder. A volume with no library block has no folder and no root
-file. Once a volume has a library, `Exercises` and `Solutions` have the same checks.
+file. Once `lakefile.toml` has a block for `Exercises` or `Solutions`, or the folder of one of them
+exists, both have the same checks.
 
 `--root DIR` checks the tree `DIR/Physics3` in place of `Physics3`; the tests use it on files that
 must fail. `volumes.json` and `lakefile.toml` are read from the current folder in both cases.
@@ -212,8 +213,12 @@ def main (args : List String) : IO UInt32 := do
         if (← rootFile.pathExists) || (← folder.pathExists) then
           IO.println s!"{folder}: files of {vol.code}, but no lean_lib block in lakefile.toml"
           bad := bad + 1
-    if libs > 0 then
-      for lib in ["Exercises", "Solutions"] do
+    let problems := ["Exercises", "Solutions"]
+    let mut hasProblems := problems.any (hasLibrary lakefile)
+    for lib in problems do
+      if ← (("Physics3" : FilePath) / lib).pathExists then hasProblems := true
+    if hasProblems then
+      for lib in problems do
         bad := bad + (← checkLibrary lakefile lib)
   -- the place and the imports of each file
   let mut files := 0

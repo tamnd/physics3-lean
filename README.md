@@ -19,9 +19,10 @@ The package is `Physics3`. It has one library for Core and will have one library
 | Library | Modules | Namespace | What it holds |
 | --- | --- | --- | --- |
 | `Physics3Core` | `Physics3.Core`, `Physics3/Core/` | `Physics3` | What two or more volumes need. It imports only Lean, Mathlib and Physlib. |
+| `M1` | `Physics3.M1`, `Physics3/M1/` | `Physics3.M1` | M1 Mechanics, one file for each chapter with Lean boxes |
 | `Physics3Test` | `Physics3Test`, `Physics3Test/` | `Physics3Test` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a tie to Physlib |
 
-No volume has a library yet. `volumes.json` lists all 181 volumes of the roadmap of the handbook, with their shelf, level and prerequisites. A volume gets its library `Physics3.<code>` (folder `Physics3/<code>/`, namespace `Physics3.<code>`) with its first chapter. A volume imports only Mathlib, Physlib, `Physics3.Core` and the volumes that the roadmap names as its prerequisites. The libraries `Exercises` and `Solutions` come with the first volume that has exercises, as in math3-lean.
+`volumes.json` lists all 181 volumes of the roadmap of the handbook, with their shelf, level and prerequisites. A volume gets its library `Physics3.<code>` (folder `Physics3/<code>/`, namespace `Physics3.<code>`) with its first chapter. A volume imports only Mathlib, Physlib, `Physics3.Core` and the volumes that the roadmap names as its prerequisites. The libraries `Exercises` and `Solutions` come with the first volume that has exercises, as in math3-lean.
 
 ## Build
 
@@ -47,7 +48,7 @@ theorem work_dimension_eq_kineticEnergy_dimension :
   ...
 ```
 
-A label has the form `kind:slug`. The kind is one of `def`, `thm`, `prop`, `lem`, `cor`, `alg` and `exr`, and the slug has lower case letters, digits and hyphens. The attribute rejects any other form when the file is built. Only a declaration in the namespace `Physics3` (or `Physics3Test`) can carry the attribute.
+A label has the form `kind:slug`. The kind is one of `law`, `mod`, `def`, `der`, `thm`, `prop`, `lem`, `cor`, `alg` and `exr` (the label prefixes of the handbook for the blocks that can have a tie), and the slug has lower case letters, digits and hyphens. The attribute rejects any other form when the file is built. Only a declaration in the namespace `Physics3` (or `Physics3Test`) can carry the attribute.
 
 `lake exe bookexport` writes `book.json`. It has one entry for each tied declaration: the name, the label, the kind, the library and the volume, the module, the file and the lines, the statement as Lean prints it, the docstring, the axioms that the proof uses, and whether the proof is complete. It also gives the pins of Lean, Mathlib and Physlib. The file has no time stamp, so the same commit always gives the same file. The handbook reads it to put a Lean mark after each statement with a Lean box. `lake exe bookexport --out FILE MODULE ...` writes the entries of other modules to another file. The golden tests use this on `Physics3Test.Fixture` and on `Physics3Test.Physlib`, the tie above.
 

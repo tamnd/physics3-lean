@@ -28,7 +28,7 @@ open Lean Physics3
 
 /-- The root modules that `checkaxioms` imports when the command line names none. -/
 def defaultRoots : List Name :=
-  [`Physics3.Core]
+  [`Physics3.Core, `Physics3.M1]
 
 /-- The axioms that `n` may use: the standard ones, and `sorryAx` for an untied declaration of
 `Exercises`. -/
