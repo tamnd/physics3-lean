@@ -9,8 +9,9 @@ import Lean.Elab.Command
 # The attribute `book`
 
 `@[book "thm:energy-conservation"]` ties a declaration to a label of the handbook. The label has
-the form `kind:slug`. The kind is one of `def`, `thm`, `prop`, `lem`, `cor`, `alg` and `exr`, and
-the slug has lower case letters, digits and hyphens, as `energy-conservation`.
+the form `kind:slug`. The kind is one of `law`, `mod`, `def`, `der`, `thm`, `prop`, `lem`, `cor`,
+`alg` and `exr`: the label prefixes of the handbook for the blocks that can have a tie. The slug
+has lower case letters, digits and hyphens, as `energy-conservation`.
 
 The attribute is a parametric attribute: an environment extension that stores one label for each
 declaration and exports it with the module. The program `lake exe bookexport` reads the labels of
@@ -27,7 +28,8 @@ open Lean
 namespace Book
 
 /-- The kinds of label, the part before the colon. -/
-def labelKinds : List String := ["def", "thm", "prop", "lem", "cor", "alg", "exr"]
+def labelKinds : List String :=
+  ["law", "mod", "def", "der", "thm", "prop", "lem", "cor", "alg", "exr"]
 
 /-- A slug is not empty, has only lower case ASCII letters, digits and hyphens, and does not
 start or end with a hyphen. -/
