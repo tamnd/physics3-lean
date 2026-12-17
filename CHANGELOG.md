@@ -2,7 +2,7 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
-## Unreleased
+## v0.0.1 (2026-12-17)
 
 ### Added
 
@@ -12,3 +12,4 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 - `volumes.json` with the 12 shelves and the 181 volumes of the roadmap of the handbook, and their prerequisites. `checkimports` checks the shelves, the graph and the libraries of the volumes, allows narrow imports of Physlib and QuantumInfo, and rejects `PhyslibAlpha` and a folder that is not a volume.
 - `Physics3Test`: the tests of the attribute `book`, the golden fixture of `bookexport`, and the tie `prop:work-energy-dimension` to the dimensions of Physlib, with its golden file.
 - `scripts/ci.sh`, which runs all checks in order.
+- The workflow `.github/workflows/ci.yml`, which runs `scripts/ci.sh` on each push to `main` and each pull request, with read-only permissions, actions pinned by commit, one run per branch, the Mathlib cache and a cache of the Physlib build. Dependabot updates the actions each week.
