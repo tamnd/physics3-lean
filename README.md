@@ -1,9 +1,66 @@
 # physics3-lean
 
-physics3-lean is the Lean 4 source of Physics 3.0, an open handbook of all of physics for self-learners. It builds on Mathlib and Physlib. The handbook is in [tamnd/physics3-handbook](https://github.com/tamnd/physics3-handbook).
+physics3-lean is the Lean 4 source of Physics 3.0, an open handbook of all of physics for self-learners. It builds on Mathlib and Physlib. A Lean box of the handbook ties a step of a derivation, a property of a model or the dimensions of a formula to a Lean declaration here. Lean checks the mathematics, not that a model fits nature. The handbook is in [tamnd/physics3-handbook](https://github.com/tamnd/physics3-handbook).
 
-The work has started. The first pull requests add the Lean project, the pins of Lean, Mathlib and Physlib, and the scripts that check the source.
+## Versions
+
+| Part | Version |
+| --- | --- |
+| Lean | `leanprover/lean4:v4.36.0` (file `lean-toolchain`) |
+| Mathlib | tag `v4.36.0`, commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (files `lakefile.toml` and `lake-manifest.json`) |
+| Physlib | tag `v4.36.0`, commit `7d983883c51c3b2519026b9fff4a1d9d6bc44ad2` (files `lakefile.toml` and `lake-manifest.json`) |
+
+The Lean toolchain and the Mathlib pin are the same as in [tamnd/math3-lean](https://github.com/tamnd/math3-lean), so that a theorem of Math 3.0 and its use in Physics 3.0 refer to the same name. The pins move when math3-lean moves, in one pull request. [Physlib](https://github.com/leanprover-community/physlib) (formerly HepLean, then PhysLean) has a tag for each Lean release, and its tag `v4.36.0` pins the same Mathlib commit. Do not run `lake update` outside such a bump: it moves all dependencies at once.
+
+## Layout
+
+The package is `Physics3`. It has one library for Core and will have one library for each volume that has Lean.
+
+| Library | Modules | Namespace | What it holds |
+| --- | --- | --- | --- |
+| `Physics3Core` | `Physics3.Core`, `Physics3/Core/` | `Physics3` | What two or more volumes need. It imports only Lean, Mathlib and Physlib. |
+| `Physics3Test` | `Physics3Test`, `Physics3Test/` | `Physics3Test` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a tie to Physlib |
+
+No volume has a library yet. `volumes.json` lists all 181 volumes of the roadmap of the handbook, with their shelf, level and prerequisites. A volume gets its library `Physics3.<code>` (folder `Physics3/<code>/`, namespace `Physics3.<code>`) with its first chapter. A volume imports only Mathlib, Physlib, `Physics3.Core` and the volumes that the roadmap names as its prerequisites. The libraries `Exercises` and `Solutions` come with the first volume that has exercises, as in math3-lean.
+
+## Build
+
+Lean builds on server3 or server4, in `~/physics3/physics3-lean`. Get the compiled Mathlib from the Mathlib cache first. Without the cache, Lake builds Mathlib from source, and that takes hours.
+
+```sh
+lake exe cache get
+lake build
+```
+
+Physlib has a build cache for its own repository only. As a dependency, Lake builds the Physlib modules that the package imports, from source. So import only the narrow Physlib modules that a file needs, never `Physlib` as a whole. To run all checks in order, as CI does, run `scripts/ci.sh`.
+
+## The link to the book
+
+A declaration that states something from the book carries the attribute `book` with the label of the book:
+
+```lean
+/-- **Proposition (work and kinetic energy).** Work, a force times a distance, has the dimension
+of kinetic energy, a mass times the square of a speed: $(M L T^{-2}) L = M (L T^{-1})^2$. -/
+@[book "prop:work-energy-dimension"]
+theorem work_dimension_eq_kineticEnergy_dimension :
+    (M𝓭 * L𝓭 / T𝓭 ^ 2) * L𝓭 = M𝓭 * (L𝓭 / T𝓭) ^ 2 := by
+  ...
+```
+
+A label has the form `kind:slug`. The kind is one of `def`, `thm`, `prop`, `lem`, `cor`, `alg` and `exr`, and the slug has lower case letters, digits and hyphens. The attribute rejects any other form when the file is built. Only a declaration in the namespace `Physics3` (or `Physics3Test`) can carry the attribute.
+
+`lake exe bookexport` writes `book.json`. It has one entry for each tied declaration: the name, the label, the kind, the library and the volume, the module, the file and the lines, the statement as Lean prints it, the docstring, the axioms that the proof uses, and whether the proof is complete. It also gives the pins of Lean, Mathlib and Physlib. The file has no time stamp, so the same commit always gives the same file. The handbook reads it to put a Lean mark after each statement with a Lean box. `lake exe bookexport --out FILE MODULE ...` writes the entries of other modules to another file. The golden tests use this on `Physics3Test.Fixture` and on `Physics3Test.Physlib`, the tie above.
+
+## The checks
+
+`scripts/ci.sh` runs these checks: `checkimports` before the build, and `checkaxioms` after it. Each one also runs on files that must fail, so that a check that stops working is seen at once.
+
+`lake exe checkimports` reads the imports of each file, before any build, and compares them with the graph of volumes in `volumes.json`. A volume may import Lean, Std, Batteries, Mathlib and Physlib (narrow modules, never `Mathlib`, `Physlib` or `QuantumInfo` as a whole, and never `PhyslibAlpha`, which is work in progress), `Physics3.Core`, its own modules, and the volumes that it requires, directly or through other volumes. So Q1 requires M2 and E1, M2 requires M1, and a file of Q1 may import M1 but not A1. Core imports no volume. Each folder under `Physics3` is Core, `Exercises`, `Solutions` or a volume. The program also checks `volumes.json` itself (known shelves, known prerequisites, no cycle), and that each volume with a library block in `lakefile.toml` has a root file that imports each module of its folder. A volume with no library block has no folder.
+
+`lake exe checkaxioms` imports the libraries and collects the axioms of each declaration of the package. It fails when a declaration uses an axiom other than `propext`, `Classical.choice` and `Quot.sound`. A `sorry` leaves the axiom `sorryAx`, so it fails too. The one exception is a stub in `Exercises`, which may use `sorryAx` if it carries no label.
+
+Before the build, `scripts/ci.sh` also scans the text. It fails on an em dash or an en dash, and on `sorry`, `admit`, `axiom`, `opaque`, `native_decide`, `implemented_by` and `@[extern]` in the main libraries and in `Solutions`.
 
 ## License
 
-The Lean source is under the [Apache License 2.0](LICENSE), as Mathlib and Physlib.
+Apache 2.0, as Mathlib and Physlib. See [LICENSE](LICENSE).
