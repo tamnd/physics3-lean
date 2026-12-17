@@ -61,6 +61,10 @@ A label has the form `kind:slug`. The kind is one of `def`, `thm`, `prop`, `lem`
 
 Before the build, `scripts/ci.sh` also scans the text. It fails on an em dash or an en dash, and on `sorry`, `admit`, `axiom`, `opaque`, `native_decide`, `implemented_by` and `@[extern]` in the main libraries and in `Solutions`.
 
+## Continuous integration
+
+The workflow `.github/workflows/ci.yml` runs `scripts/ci.sh` on a GitHub-hosted runner with the Mathlib cache and a cache of the Physlib build. The repository is public, so no job runs on a self-hosted machine. Each pull request also gives the result of `scripts/ci.sh` on server3.
+
 ## License
 
 Apache 2.0, as Mathlib and Physlib. See [LICENSE](LICENSE).
