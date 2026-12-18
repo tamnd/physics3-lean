@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Physics3.M1.Ch04Forces
+import Physics3.M1.Ch12Orbits
 
 /-!
 # Physics3.M1
