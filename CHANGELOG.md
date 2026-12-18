@@ -2,6 +2,12 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.4 (2026-12-18)
+
+### Added
+
+- M1 chapter 8: the moment of inertia `2/5 M R²` of a uniform solid ball from the integral over the ball in three dimensions, and the parallel-axis theorem for point masses, with the same theorem for the inertia tensor of a rigid body of Physlib about an axis.
+
 ## v0.0.3 (2026-12-18)
 
 ### Added
