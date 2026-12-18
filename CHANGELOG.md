@@ -2,12 +2,14 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
-## Unreleased
+## v0.0.2 (2026-12-17)
 
 ### Added
 
 - The label kinds `law`, `mod` and `der` of the handbook for the attribute `book`, next to the kinds of math3-lean.
 - The library `M1` (M1 Mechanics) with chapter 4: the solution of the equation of motion of the harmonic oscillator, tied to the Physlib statement, and the dimension of its angular frequency.
+- Each release has the `book.json` of its commit as an asset, from `lake exe bookexport` on a clean checkout of the tag, for `lean/book.json` of the handbook.
+- M1 chapter 12, Kepler's laws for the Newtonian two-body problem in the plane of the orbit: the conservation of angular momentum, energy and the eccentricity vector, the effective potential, the second law, the first law (a conic with a focus at the centre), the eccentricity from the energy, the bound orbit and the escape speed, the third law (in full for circular orbits, and for an ellipse from the area `π a b`), the circular speed tied to the vis-viva speed of Physlib, and the dimensions of the formulas.
 
 ### Changed
 
