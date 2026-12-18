@@ -7,6 +7,7 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 ### Added
 
 - M1 chapter 9: the angular momentum `L = r × m v` of a particle and the torque law `dL/dt = r × F`, and for a system of particles with central internal forces that obey the third law, `dL/dt` is the sum of the external torques, so an isolated system keeps its angular momentum.
+- M1 chapter 11: the shell theorem from the integral over the rings of a thin uniform shell, with the field `G M / r²` outside and zero inside, and the potential energy `U = -G M m / r` of the inverse-square force.
 
 ## v0.0.4 (2026-12-18)
 
