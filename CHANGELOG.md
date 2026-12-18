@@ -10,6 +10,7 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 - M1 chapter 2: the derivative of a vector component by component, the tangent and normal parts of the acceleration, the projectile model, and the time of flight, the range and the greatest height of a projectile, with the largest range at `π / 4` and the same range for `θ` and `π / 2 - θ`.
 - M1 chapter 3: the motion of a body in a real normed space, Newton's first and second laws, the first law from the second, and the straight-line motion under zero net force, which is the free particle of Physlib on a line.
 - M1 chapter 5: momentum and impulse, the impulse-momentum theorem, the momentum of two bodies, the conservation of momentum for a system of particles with the third law, and the motion of the centre of mass.
+- M1 chapter 6: kinetic energy and work, the work-energy theorem in rate and integral form, the potential energy of gravity near the ground and of a spring, mechanical energy, the energy balance `ΔK + ΔU = W_nc` and the conservation of mechanical energy, with the kinetic energy of the free particle of Physlib.
 
 ## v0.0.2 (2026-12-17)
 
