@@ -9,6 +9,7 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 - M1 chapter 1: the equations of constant acceleration `v = v₀ + a t`, `x = x₀ + v₀ t + a t² / 2` and `v² = v₀² + 2 a (x - x₀)`, from the derivatives of the motion.
 - M1 chapter 2: the derivative of a vector component by component, the tangent and normal parts of the acceleration, the projectile model, and the time of flight, the range and the greatest height of a projectile, with the largest range at `π / 4` and the same range for `θ` and `π / 2 - θ`.
 - M1 chapter 3: the motion of a body in a real normed space, Newton's first and second laws, the first law from the second, and the straight-line motion under zero net force, which is the free particle of Physlib on a line.
+- M1 chapter 5: momentum and impulse, the impulse-momentum theorem, the momentum of two bodies, the conservation of momentum for a system of particles with the third law, and the motion of the centre of mass.
 
 ## v0.0.2 (2026-12-17)
 
