@@ -7,6 +7,7 @@ import Physics3.M1.Ch01Motion
 import Physics3.M1.Ch02Space
 import Physics3.M1.Ch03Newton
 import Physics3.M1.Ch04Forces
+import Physics3.M1.Ch05Momentum
 import Physics3.M1.Ch12Orbits
 
 /-!
