@@ -7,6 +7,7 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 ### Added
 
 - M1 chapter 1: the equations of constant acceleration `v = v₀ + a t`, `x = x₀ + v₀ t + a t² / 2` and `v² = v₀² + 2 a (x - x₀)`, from the derivatives of the motion.
+- M1 chapter 2: the derivative of a vector component by component, the tangent and normal parts of the acceleration, the projectile model, and the time of flight, the range and the greatest height of a projectile, with the largest range at `π / 4` and the same range for `θ` and `π / 2 - θ`.
 
 ## v0.0.2 (2026-12-17)
 
