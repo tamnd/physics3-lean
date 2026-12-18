@@ -3,6 +3,7 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
+import Physics3.M1.Ch01Motion
 import Physics3.M1.Ch04Forces
 import Physics3.M1.Ch12Orbits
 
