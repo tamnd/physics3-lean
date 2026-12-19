@@ -7,6 +7,7 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 ### Added
 
 - M1 chapter 11: the label `der:gravitational-potential-energy` for the potential energy `U = -G M m / r`, which has the change `U(r_B) - U(r_A) = -∫ F ds`, goes to zero far away, and has `-dU/dr = -G M m / r²`.
+- M1 chapter 8: the acceleration `a = g sin θ / (1 + I_cm / (M R²))` of a body that rolls without slipping down a slope, from the energy `M g h = ½ M v² + ½ I_cm (v / R)²`.
 
 ## v0.0.5 (2026-12-20)
 

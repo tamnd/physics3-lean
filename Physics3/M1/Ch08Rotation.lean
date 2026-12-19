@@ -20,6 +20,8 @@ This module states and proves the Lean boxes of Chapter 8 of the volume M1.
   from the integral over the ball in three dimensions.
 * The parallel-axis theorem `I = I_cm + M d²` for a finite set of point masses, and the same
   theorem for the inertia tensor of a rigid body of Physlib about an axis.
+* The acceleration `a = g sin θ / (1 + I_cm / (M R²))` of a body that rolls without slipping down
+  a slope, from the energy `M g h = ½ M v² + ½ I_cm (v / R)²`.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -187,5 +189,45 @@ theorem physlib_parallel_axis {d : ℕ} (B : RigidBody d) (h : B.mass ≠ 0) (p 
   ring
 
 end ParallelAxis
+
+/-! ### The acceleration of a rolling body on a slope -/
+
+section Rolling
+
+/-- **Derivation (the acceleration of a rolling body on a slope).** A body of mass `M > 0`, radius
+`R ≠ 0` and moment of inertia `I ≥ 0` about its centre rolls without slipping down a slope at the
+angle `θ`. Its centre has the motion `B` along the slope: the distance `s = B.r` from the start, the
+speed `v = B.v` and the acceleration `a = B.a`. The body starts from rest, so the centre falls the
+height `h = s sin θ`, and the energy gives `M g h = ½ M v² + ½ I (v / R)²` at each time. At a time
+when `v ≠ 0`, the acceleration of the centre is `a = g sin θ / (1 + I / (M R²))`. -/
+@[book "der:rolling-acceleration"]
+theorem rolling_acceleration (B : Motion ℝ) {M R I g θ : ℝ} (hM : 0 < M) (hR : R ≠ 0)
+    (hI : 0 ≤ I)
+    (hE : ∀ t, M * g * (B.r t * Real.sin θ) =
+      1 / 2 * M * B.v t ^ 2 + 1 / 2 * I * (B.v t / R) ^ 2)
+    {t : ℝ} (hv : B.v t ≠ 0) :
+    B.a t = g * Real.sin θ / (1 + I / (M * R ^ 2)) := by
+  have hL : HasDerivAt (fun s => M * g * (B.r s * Real.sin θ)) (M * g * (B.v t * Real.sin θ)) t :=
+    ((B.hasDerivAt_r t).mul_const _).const_mul _
+  have hfun : (fun s => M * g * (B.r s * Real.sin θ)) =
+      fun s => 1 / 2 * M * B.v s ^ 2 + 1 / 2 * I * (B.v s / R) ^ 2 := funext hE
+  rw [hfun] at hL
+  have h := B.hasDerivAt_v t
+  have hK := ((h.pow 2).const_mul (1 / 2 * M)).add (((h.div_const R).pow 2).const_mul (1 / 2 * I))
+  have heq : M * g * (B.v t * Real.sin θ) =
+      M * B.v t * B.a t + I * B.v t * B.a t / R ^ 2 := by
+    rw [hL.unique hK]
+    push_cast
+    field_simp
+  have hk : 0 < 1 + I / (M * R ^ 2) := by positivity
+  rw [eq_div_iff hk.ne']
+  calc B.a t * (1 + I / (M * R ^ 2))
+      = (M * B.v t * B.a t + I * B.v t * B.a t / R ^ 2) / (M * B.v t) := by
+        field_simp
+    _ = g * Real.sin θ := by
+        rw [← heq]
+        field_simp
+
+end Rolling
 
 end Physics3.M1
