@@ -127,7 +127,8 @@ theorem gravitational_potential_energy (G M m : ℝ) {rA rB r : ℝ} (hA : 0 < r
         (fun s hs => hasDerivAt_gravitationalPotentialEnergy G M m (hpos s hs))]
     refine ContinuousOn.intervalIntegrable ?_
     exact continuousOn_const.div (continuousOn_pow 2) fun s hs => pow_ne_zero 2 (hpos s hs).ne'
-  · have h1 := (tendsto_const_nhds (x := G * M * m)).div_atTop Filter.tendsto_id
-    simpa [gravitationalPotentialEnergy] using h1.neg
+  · have h1 := ((tendsto_const_nhds (x := G * M * m)).div_atTop Filter.tendsto_id).neg
+    rw [neg_zero] at h1
+    exact h1
 
 end Physics3.M1
