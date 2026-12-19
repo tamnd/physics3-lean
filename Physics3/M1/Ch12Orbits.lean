@@ -37,7 +37,7 @@ the Newtonian two-body problem.
   equations of motion. For an ellipse, `T² = 4 π² a³ / μ` follows from the second law and the area
   `π a b` of the ellipse; the area of the ellipse is an assumption of that statement.
 * The circular speed agrees with the vis-viva speed of Physlib, and the main formulas have
-  consistent dimensions.
+  consistent dimensions (`orbit_dimensions`, with no label, as the text has no block for it).
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -398,11 +398,10 @@ end KeplerMotion
 /-! ### Units -/
 
 open Dimension in
-/-- **Derivation (the units of the orbit formulas).** With $G$ of dimension
+/-- The units of the orbit formulas. With $G$ of dimension
 $L^3 M^{-1} T^{-2}$, the parameter $\mu = G M$ has dimension $L^3 T^{-2}$. Then $a^3/\mu$ has the
 dimension $T^2$ of the square of a period, as in $T^2 = 4\pi^2 a^3/\mu$, and $\mu/r$ has the
 dimension of a speed squared, as in $v^2 = 2\mu/r$ and $v^2 = \mu/R$. -/
-@[book "der:orbit-units"]
 theorem orbit_dimensions :
     L𝓭 ^ 3 * M𝓭⁻¹ * T𝓭⁻¹ * T𝓭⁻¹ * M𝓭 = L𝓭 ^ 3 * T𝓭⁻¹ * T𝓭⁻¹ ∧
       L𝓭 ^ 3 / (L𝓭 ^ 3 * T𝓭⁻¹ * T𝓭⁻¹) = T𝓭 ^ 2 ∧
