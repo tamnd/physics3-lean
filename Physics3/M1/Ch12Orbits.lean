@@ -36,8 +36,10 @@ the Newtonian two-body problem.
 * Kepler's third law: for a circular orbit, `ω² R³ = μ` and `T² = 4 π² R³ / μ`, proved from the
   equations of motion. For an ellipse, `T² = 4 π² a³ / μ` follows from the second law and the area
   `π a b` of the ellipse; the area of the ellipse is an assumption of that statement.
-* The circular speed agrees with the vis-viva speed of Physlib, and the main formulas have
-  consistent dimensions (`orbit_dimensions`, with no label, as the text has no block for it).
+* The circular speed agrees with the vis-viva speed of Physlib.
+* The units of the orbit formulas, in the dimensions of Physlib: `G` has the dimension
+  `L³ M⁻¹ T⁻²` from `F = G m₁ m₂ / r²`, so `a³ / (G M)` is the square of a time and `G M / r` is
+  the square of a speed.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -398,15 +400,18 @@ end KeplerMotion
 /-! ### Units -/
 
 open Dimension in
-/-- The units of the orbit formulas. With $G$ of dimension
-$L^3 M^{-1} T^{-2}$, the parameter $\mu = G M$ has dimension $L^3 T^{-2}$. Then $a^3/\mu$ has the
-dimension $T^2$ of the square of a period, as in $T^2 = 4\pi^2 a^3/\mu$, and $\mu/r$ has the
-dimension of a speed squared, as in $v^2 = 2\mu/r$ and $v^2 = \mu/R$. -/
+/-- **Derivation (the units of the orbit formulas).** From $F = G m_1 m_2/r^2$, the constant $G$
+has the dimension of a force times a length squared over a mass squared, which is
+$L^3 M^{-1} T^{-2}$. Then $\mu = G M$ has the dimension $L^3 T^{-2}$, $a^3/\mu$ has the dimension
+$T^2$ of the square of a period, as in $T^2 = 4\pi^2 a^3/\mu$, and $\mu/r$ has the dimension of a
+speed squared, as in $v^2 = \mu/R$ and $v^2 = \mu (2/r - 1/a)$. -/
+@[book "der:orbit-units"]
 theorem orbit_dimensions :
-    L𝓭 ^ 3 * M𝓭⁻¹ * T𝓭⁻¹ * T𝓭⁻¹ * M𝓭 = L𝓭 ^ 3 * T𝓭⁻¹ * T𝓭⁻¹ ∧
+    M𝓭 * L𝓭 * T𝓭⁻¹ * T𝓭⁻¹ * L𝓭 ^ 2 / M𝓭 ^ 2 = L𝓭 ^ 3 * M𝓭⁻¹ * T𝓭⁻¹ * T𝓭⁻¹ ∧
+      L𝓭 ^ 3 * M𝓭⁻¹ * T𝓭⁻¹ * T𝓭⁻¹ * M𝓭 = L𝓭 ^ 3 * T𝓭⁻¹ * T𝓭⁻¹ ∧
       L𝓭 ^ 3 / (L𝓭 ^ 3 * T𝓭⁻¹ * T𝓭⁻¹) = T𝓭 ^ 2 ∧
       L𝓭 ^ 3 * T𝓭⁻¹ * T𝓭⁻¹ / L𝓭 = (L𝓭 / T𝓭) ^ 2 := by
-  refine ⟨?_, ?_, ?_⟩ <;>
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
   · ext b
     simp only [mul_exponent, div_exponent, inv_exponent, epow_exponent]
     ring
