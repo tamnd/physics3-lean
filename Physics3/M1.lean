@@ -10,6 +10,7 @@ import Physics3.M1.Ch04Forces
 import Physics3.M1.Ch05Momentum
 import Physics3.M1.Ch06Energy
 import Physics3.M1.Ch08Rotation
+import Physics3.M1.Ch09AngularMomentum
 import Physics3.M1.Ch12Orbits
 
 /-!

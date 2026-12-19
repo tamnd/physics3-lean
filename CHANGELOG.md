@@ -4,6 +4,10 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 
 ## Unreleased
 
+### Added
+
+- M1 chapter 9: the angular momentum `L = r × m v` of a particle and the torque law `dL/dt = r × F`, and for a system of particles with central internal forces that obey the third law, `dL/dt` is the sum of the external torques, so an isolated system keeps its angular momentum.
+
 ### Changed
 
 - M1 chapter 12: `orbit_dimensions` has no label now. The label `der:orbit-units` is not a label of the text, and phb gave the warning L002 for it.
