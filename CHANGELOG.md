@@ -2,6 +2,12 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## Unreleased
+
+### Added
+
+- M1 chapter 11: the label `der:gravitational-potential-energy` for the potential energy `U = -G M m / r`, which has the change `U(r_B) - U(r_A) = -∫ F ds`, goes to zero far away, and has `-dU/dr = -G M m / r²`.
+
 ## v0.0.5 (2026-12-20)
 
 ### Added
