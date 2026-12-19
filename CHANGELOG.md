@@ -2,6 +2,12 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## Unreleased
+
+### Changed
+
+- M1 chapter 12: `orbit_dimensions` has no label now. The label `der:orbit-units` is not a label of the text, and phb gave the warning L002 for it.
+
 ## v0.0.4 (2026-12-18)
 
 ### Added
