@@ -13,6 +13,7 @@ import Physics3.M1.Ch08Rotation
 import Physics3.M1.Ch09AngularMomentum
 import Physics3.M1.Ch11Gravitation
 import Physics3.M1.Ch12Orbits
+import Physics3.M1.Ch13Frames
 
 /-!
 # Physics3.M1

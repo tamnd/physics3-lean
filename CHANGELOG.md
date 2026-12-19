@@ -8,6 +8,7 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 
 - M1 chapter 11: the label `der:gravitational-potential-energy` for the potential energy `U = -G M m / r`, which has the change `U(r_B) - U(r_A) = -∫ F ds`, goes to zero far away, and has `-dU/dr = -G M m / r²`.
 - M1 chapter 8: the acceleration `a = g sin θ / (1 + I_cm / (M R²))` of a body that rolls without slipping down a slope, from the energy `M g h = ½ M v² + ½ I_cm (v / R)²`.
+- M1 chapter 13: the equation of motion `m a' = F - m A` in a frame that accelerates without turning, the derivative `(dQ/dt)_S = (dQ/dt)_S' + Ω × Q` of a vector in a rotating frame, the acceleration `a = a' + 2 Ω × v' + Ω × (Ω × r) + dΩ/dt × r` and the second law in a rotating frame, and the tidal acceleration `(G M / d³) [3 (r · d̂) d̂ - r]` as the first-order term of the pull of a body at `d`.
 
 ## v0.0.5 (2026-12-20)
 
