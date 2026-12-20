@@ -7,6 +7,7 @@ All notable changes to physics3-lean are in this file. The versions follow the m
 ### Added
 
 - M1 chapter 7: the elastic collision on a line, whose momentum and energy equations have exactly two solutions (the bodies miss, or `v₁f = ((m₁ - m₂) v₁ᵢ + 2 m₂ v₂ᵢ) / (m₁ + m₂)` and `v₂f = ((m₂ - m₁) v₂ᵢ + 2 m₁ v₁ᵢ) / (m₁ + m₂)`), the kinetic energy `K = ½ M v_cm² + ½ μ v_rel²` of two bodies, and the right angle `v₁f · v₂f = 0` after an elastic collision of equal masses with one body at rest.
+- M1 chapter 12: the label `der:orbit-units` again for `orbit_dimensions`, now that the block is in the text. The theorem also gets the dimension `L³ M⁻¹ T⁻²` of `G` from `F = G m₁ m₂ / r²`, in the dimensions of Physlib.
 
 ## v0.0.6 (2026-12-20)
 
