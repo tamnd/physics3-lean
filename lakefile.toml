@@ -1,6 +1,6 @@
 name = "Physics3"
 version = "0.0.1"
-defaultTargets = ["Physics3Core"]
+defaultTargets = ["Physics3Core", "M1", "E1", "M2"]
 # The files are plain Lean files, not files of the module system, while Mathlib and Physlib use the
 # module system. This option keeps Lake from a warning on each import of Mathlib or Physlib.
 allowNonModules = true
@@ -42,6 +42,18 @@ globs = ["Physics3.Core.*"]
 name = "M1"
 roots = ["Physics3.M1"]
 globs = ["Physics3.M1.*"]
+
+# M2 Oscillations and Waves.
+[[lean_lib]]
+name = "M2"
+roots = ["Physics3.M2"]
+globs = ["Physics3.M2.*"]
+
+# E1 Electricity and Magnetism.
+[[lean_lib]]
+name = "E1"
+roots = ["Physics3.E1"]
+globs = ["Physics3.E1.*"]
 
 # The tests: the attribute book, the fixture of the golden test of bookexport, and a tie to a
 # Physlib statement. `lake test` builds this library. It is not a main library, so it may hold
