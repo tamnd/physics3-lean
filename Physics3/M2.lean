@@ -5,6 +5,8 @@ Authors: Duc-Tam Nguyen
 -/
 import Physics3.M2.Ch01Oscillator
 import Physics3.M2.Ch02Damping
+import Physics3.M2.Ch03Resonance
+import Physics3.M2.Ch04Coupled
 import Physics3.M2.Ch10Dispersion
 import Physics3.M2.Ch11WavesInSpace
 

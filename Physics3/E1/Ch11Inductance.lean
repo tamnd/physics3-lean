@@ -9,6 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Physics3.Core
+import Physics3.E1.Ch10Faraday
 
 /-!
 # E1 Chapter 11: Inductance and AC circuits
@@ -24,6 +25,9 @@ This module states and proves the Lean boxes of Chapter 11 of the volume E1.
 * A driven RLC circuit has the steady charge `q = Re[q̂ e^{iωt}]` with
   `(-ω² L + iωR + 1/C) q̂ = V₀`. Its current phasor is `Î = iω q̂ = V₀ / Z` with
   `Z = R + i(ωL - 1/(ωC))`, and `|Z| = √(R² + X²)`.
+* For `R, L, C > 0`, `|Z| ≥ R` with equality exactly at `X = 0`, so the current amplitude is
+  largest there, and for `ω > 0`, `X = 0` exactly at `ω₀ = 1 / √(L C)`.
+* The mean of `cos 2ωt` over one period is `0`, and the mean of `cos² ωt` is `1 / 2`.
 * The mean of the power `V₀ cos (ωt) I₀ cos (ωt - φ)` over one period is `(V₀ I₀ / 2) cos φ`.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
@@ -190,6 +194,67 @@ theorem lac_driven {R L C ω V₀ : ℝ} (hR : 0 < R) (hω : ω ≠ 0) {q : ℂ}
       Complex.ofReal_im]
     linear_combination cos (ω * t) * hre - sin (ω * t) * him
   · rw [hI, norm_div, hnorm, Complex.norm_real, Real.norm_eq_abs]
+
+/-- **Derivation (the smallest impedance).** Let `R > 0`, `L > 0` and `C > 0`. For each `ω`, the
+impedance of the series RLC circuit has `|Z| ≥ R`, with equality exactly when
+`X = ω L - 1 / (ω C) = 0`, so the current amplitude `|V₀| / |Z|` is at most `|V₀| / R`. For
+`ω > 0`, `X = 0` exactly when `ω = ω₀ = 1 / √(L C)`. -/
+@[book "der:lac-z-minimum"]
+theorem lac_z_minimum {R L C : ℝ} (hR : 0 < R) (hL : 0 < L) (hC : 0 < C) :
+    (∀ ω, R ≤ ‖impedance R L C ω‖) ∧
+    (∀ ω, ‖impedance R L C ω‖ = R ↔ ω * L - 1 / (ω * C) = 0) ∧
+    (∀ V₀ ω, |V₀| / ‖impedance R L C ω‖ ≤ |V₀| / R) ∧
+    ∀ ω, 0 < ω → (ω * L - 1 / (ω * C) = 0 ↔ ω = 1 / √(L * C)) := by
+  have hnorm : ∀ ω, ‖impedance R L C ω‖ = √(R ^ 2 + (ω * L - 1 / (ω * C)) ^ 2) :=
+    fun ω => Complex.norm_add_mul_I _ _
+  have hle : ∀ ω, R ≤ ‖impedance R L C ω‖ := fun ω => by
+    rw [hnorm]
+    calc R = √(R ^ 2) := (Real.sqrt_sq hR.le).symm
+      _ ≤ _ := Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (ω * L - 1 / (ω * C))])
+  refine ⟨hle, fun ω => ?_, fun V₀ ω => div_le_div_of_nonneg_left (abs_nonneg V₀) hR (hle ω),
+    fun ω hω => ?_⟩
+  · rw [hnorm]
+    constructor
+    · intro h
+      have h2 := Real.sq_sqrt (by positivity : 0 ≤ R ^ 2 + (ω * L - 1 / (ω * C)) ^ 2)
+      rw [h] at h2
+      exact pow_eq_zero_iff two_ne_zero |>.mp (by linarith)
+    · intro h
+      rw [h, zero_pow two_ne_zero, add_zero, Real.sqrt_sq hR.le]
+  · have hs : 0 < √(L * C) := Real.sqrt_pos.mpr (mul_pos hL hC)
+    have hs2 : √(L * C) ^ 2 = L * C := Real.sq_sqrt (mul_pos hL hC).le
+    have key : ω * L - 1 / (ω * C) =
+        (ω * √(L * C) - 1) * (ω * √(L * C) + 1) / (ω * C) := by
+      field_simp
+      linear_combination (-ω ^ 2) * hs2
+    have hpos : 0 < ω * √(L * C) + 1 := by positivity
+    rw [key, div_eq_zero_iff, mul_eq_zero, eq_div_iff hs.ne']
+    constructor
+    · rintro ((h | h) | h)
+      · linarith
+      · linarith
+      · exact absurd h (by positivity)
+    · intro h
+      left; left; linarith
+
+/-- **Derivation (the mean of the square of a cosine).** Let `ω ≠ 0`. Over one period `2π / ω`,
+from any time `t₀`, the mean of `cos 2ωt` is `0`. With `cos² ωt = (1 + cos 2ωt) / 2`, the mean of
+`cos² ωt` is `1 / 2`. -/
+@[book "der:lac-cos2-mean"]
+theorem lac_cos2_mean {ω : ℝ} (hω : ω ≠ 0) (t₀ : ℝ) :
+    ω / (2 * π) * ∫ t in t₀..t₀ + 2 * π / ω, cos (2 * ω * t) = 0 ∧
+    (∀ t, cos (ω * t) ^ 2 = (1 + cos (2 * ω * t)) / 2) ∧
+    ω / (2 * π) * ∫ t in t₀..t₀ + 2 * π / ω, cos (ω * t) ^ 2 = 1 / 2 := by
+  refine ⟨?_, fun t => ?_, mean_cos_sq hω t₀⟩
+  · have hb : 2 * ω * (t₀ + 2 * π / ω) = 2 * ω * t₀ + 2 * π + 2 * π := by
+      field_simp
+      ring
+    have h := intervalIntegral.integral_comp_mul_left (fun x => cos x)
+      (mul_ne_zero two_ne_zero hω) (a := t₀) (b := t₀ + 2 * π / ω)
+    simp only [hb, integral_cos, sin_add_two_pi, sub_self, smul_zero] at h
+    rw [h, mul_zero]
+  · rw [cos_sq, show 2 * (ω * t) = 2 * ω * t by ring]
+    ring
 
 /-- **Derivation (the mean power of an AC circuit).** Let `ω ≠ 0`. The power
 `p = V₀ cos (ωt) I₀ cos (ωt - φ)` is `(V₀ I₀ / 2) (cos φ + cos (2ωt - φ))` at each time, and its
