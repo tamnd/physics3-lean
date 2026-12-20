@@ -104,10 +104,11 @@ theorem rsn_complex_amplitude {γ ω₀ ω : ℝ} (hγ : γ ≠ 0) (hω : ω ≠
     linear_combination cos (ω * t) * hre - sin (ω * t) * him
   · rw [norm_div, Complex.norm_real, Real.norm_eq_abs, rsnDenom, Complex.norm_add_mul_I, mul_pow]
 
-/-- The mean power of the drive (`eq:rsn-power`). Let `γ ≠ 0`, `ω ≠ 0` and `m ≠ 0`, and let
-`x(t) = Re[x̃ e^{iωt}]` be the steady state, with `x̃ = (F₀ / m) / (ω₀² - ω² + iγω)`. Over one
-period `2π / ω`, from any time `t₀`, the mean of the power `F₀ cos (ωt) ẋ(t)` is
+/-- **Derivation (the mean power of the drive)**, `eq:rsn-power`. Let `γ ≠ 0`, `ω ≠ 0` and `m ≠ 0`,
+and let `x(t) = Re[x̃ e^{iωt}]` be the steady state, with `x̃ = (F₀ / m) / (ω₀² - ω² + iγω)`. Over
+one period `2π / ω`, from any time `t₀`, the mean of the power `F₀ cos (ωt) ẋ(t)` is
 `(F₀² / 2m) γ ω² / ((ω₀² - ω²)² + γ² ω²)`. -/
+@[book "der:rsn-mean-power"]
 theorem rsn_mean_power {γ ω₀ ω m : ℝ} (hγ : γ ≠ 0) (hω : ω ≠ 0) (hm : m ≠ 0) (F₀ t₀ : ℝ) :
     ω / (2 * π) * ∫ t in t₀..t₀ + 2 * π / ω,
         F₀ * cos (ω * t) * deriv (driveSignal (↑(F₀ / m) / rsnDenom γ ω₀ ω) ω) t =
@@ -145,10 +146,11 @@ theorem rsn_mean_power {γ ω₀ ω m : ℝ} (hγ : γ ≠ 0) (hω : ω ≠ 0) (
     (sho_means hω 0 t₀).1, hq]
   field_simp
 
-/-- The half-power frequencies (`eq:rsn-half-power` and `eq:rsn-width`). Let `γ > 0` and
-`ω₀ ≠ 0`, and let `ω± = √(ω₀² + γ² / 4) ± γ / 2`. Both are positive, `ω±² ∓ γ ω± - ω₀² = 0`, so
-`(ω₀² - ω±²)² = γ² ω±²` and the power is half of its peak there. The difference is
-`ω₊ - ω₋ = γ`, and the product is `ω₊ ω₋ = ω₀²`. -/
+/-- **Derivation (the half-power frequencies)**, `eq:rsn-half-power` and `eq:rsn-width`. Let `γ > 0`
+and `ω₀ ≠ 0`, and let `ω± = √(ω₀² + γ² / 4) ± γ / 2`. Both are positive, `ω±² ∓ γ ω± - ω₀² = 0`, so
+`(ω₀² - ω±²)² = γ² ω±²` and the power is half of its peak there. The difference is `ω₊ - ω₋ = γ`,
+and the product is `ω₊ ω₋ = ω₀²`. -/
+@[book "der:rsn-half-power"]
 theorem rsn_half_power {γ ω₀ : ℝ} (hγ : 0 < γ) (hω₀ : ω₀ ≠ 0) :
     0 < √(ω₀ ^ 2 + γ ^ 2 / 4) - γ / 2 ∧ 0 < √(ω₀ ^ 2 + γ ^ 2 / 4) + γ / 2 ∧
     (√(ω₀ ^ 2 + γ ^ 2 / 4) + γ / 2) ^ 2 - γ * (√(ω₀ ^ 2 + γ ^ 2 / 4) + γ / 2) - ω₀ ^ 2 = 0 ∧

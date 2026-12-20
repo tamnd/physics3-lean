@@ -2,6 +2,13 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.10 (2026-12-21)
+
+### Added
+
+- E1 chapter 10: the ties `der:far-rod-power` (the force `F = B² l² v / R` and the power `F v = B² l² v² / R = ℰ² / R = I² R` of the push on the rod), `der:far-generator` (the emf `N B A ω sin ωt`, its peak `N B A ω` and its RMS value `|N B A ω| / √2`) and `der:far-transformer` (`V_s / V_p = N_s / N_p`, `I_s / I_p = N_p / N_s`, and no emf from a constant flux), for the derivations that the handbook now marks as blocks.
+- M2 chapter 3: the ties `der:rsn-mean-power` (the mean power `(F₀² / 2m) γ ω² / ((ω₀² - ω²)² + γ² ω²)`) and `der:rsn-half-power` (the half-power frequencies, with the difference `γ` and the product `ω₀²`).
+
 ## v0.0.9 (2026-12-21)
 
 ### Added
