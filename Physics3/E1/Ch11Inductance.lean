@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Complex.Trigonometric
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -20,6 +21,10 @@ This module states and proves the Lean boxes of Chapter 11 of the volume E1.
 * In an LC circuit, `q = q₀ cos (ω₀ t)` with `ω₀ = 1 / √(L C)` solves `L q̈ + q / C = 0` with the
   charge `q₀` and no current at `t = 0`, and the energy `q² / (2C) + L I² / 2` is `q₀² / (2C)` at
   each time.
+* A driven RLC circuit has the steady charge `q = Re[q̂ e^{iωt}]` with
+  `(-ω² L + iωR + 1/C) q̂ = V₀`. Its current phasor is `Î = iω q̂ = V₀ / Z` with
+  `Z = R + i(ωL - 1/(ωC))`, and `|Z| = √(R² + X²)`.
+* The mean of the power `V₀ cos (ωt) I₀ cos (ωt - φ)` over one period is `(V₀ I₀ / 2) cos φ`.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -113,5 +118,113 @@ theorem lac_lc {L C : ℝ} (hL : 0 < L) (hC : 0 < C) (q₀ t : ℝ) :
   · linear_combination (-q₀ * cos (ω₀ * t)) * hω2
   · have hs := sin_sq_add_cos_sq (ω₀ * t)
     linear_combination (q₀ ^ 2 * sin (ω₀ * t) ^ 2 / 2) * hω2 + q₀ ^ 2 / (2 * C) * hs
+
+/-- The signal `Re[z e^{iωt}]` of the phasor `z` at the angular frequency `ω`. -/
+noncomputable def phasorSignal (z : ℂ) (ω t : ℝ) : ℝ :=
+  (z * Complex.exp (↑(ω * t) * Complex.I)).re
+
+/-- The signal of the phasor `z` is `Re z cos (ωt) - Im z sin (ωt)`. -/
+theorem phasorSignal_eq (z : ℂ) (ω t : ℝ) :
+    phasorSignal z ω t = z.re * cos (ω * t) - z.im * sin (ω * t) := by
+  rw [phasorSignal, Complex.mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+
+/-- A derivative of a signal multiplies its phasor by `iω`. -/
+theorem hasDerivAt_phasorSignal (z : ℂ) (ω t : ℝ) :
+    HasDerivAt (phasorSignal z ω) (phasorSignal (Complex.I * ω * z) ω t) t := by
+  have e : phasorSignal z ω = fun t => z.re * cos (ω * t) - z.im * sin (ω * t) :=
+    funext fun t => phasorSignal_eq z ω t
+  rw [e, phasorSignal_eq]
+  refine ((((hasDerivAt_id' t).const_mul ω).cos.const_mul z.re).sub
+    (((hasDerivAt_id' t).const_mul ω).sin.const_mul z.im)).congr_deriv ?_
+  simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re,
+    Complex.ofReal_im]
+  ring
+
+/-- The impedance `Z = R + i(ωL - 1/(ωC))` of a resistor, a coil and a capacitor in series. -/
+noncomputable def impedance (R L C ω : ℝ) : ℂ :=
+  R + ↑(ω * L - 1 / (ω * C)) * Complex.I
+
+/-- **Derivation (the current of a driven RLC circuit).** Let `R > 0` and `ω ≠ 0`, and let
+the phasor `q̂` obey `(-ω² L + iωR + 1/C) q̂ = V₀`. Then the charge `q(t) = Re[q̂ e^{iωt}]` solves
+`L d²q/dt² + R dq/dt + q / C = V₀ cos (ωt)`. The current phasor is `Î = iω q̂ = V₀ / Z` with
+`Z = R + i(ωL - 1/(ωC))`, the size of `Z` is `√(R² + X²)` with `X = ωL - 1/(ωC)`, and the
+amplitude of the current is `|V₀| / √(R² + X²)`. -/
+@[book "der:lac-driven"]
+theorem lac_driven {R L C ω V₀ : ℝ} (hR : 0 < R) (hω : ω ≠ 0) {q : ℂ}
+    (hq : (-(ω : ℂ) ^ 2 * L + Complex.I * ω * R + 1 / C) * q = V₀) :
+    (∀ t, L * deriv (deriv (phasorSignal q ω)) t + R * deriv (phasorSignal q ω) t +
+        phasorSignal q ω t / C = V₀ * cos (ω * t)) ∧
+      Complex.I * ω * q = V₀ / impedance R L C ω ∧
+      ‖impedance R L C ω‖ = √(R ^ 2 + (ω * L - 1 / (ω * C)) ^ 2) ∧
+      ‖Complex.I * ω * q‖ = |V₀| / √(R ^ 2 + (ω * L - 1 / (ω * C)) ^ 2) := by
+  have hω' : (ω : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hω
+  have hZ : impedance R L C ω ≠ 0 := by
+    intro h
+    have := congrArg Complex.re h
+    simp only [impedance, Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re,
+      Complex.I_im, Complex.ofReal_im, Complex.zero_re] at this
+    linarith
+  have hnorm : ‖impedance R L C ω‖ = √(R ^ 2 + (ω * L - 1 / (ω * C)) ^ 2) :=
+    Complex.norm_add_mul_I _ _
+  have hI : Complex.I * ω * q = V₀ / impedance R L C ω := by
+    rw [eq_div_iff hZ, ← hq, impedance]
+    push_cast
+    linear_combination q * ((ω : ℂ) ^ 2 * L - ω * (ω : ℂ)⁻¹ * (C : ℂ)⁻¹) * Complex.I_sq +
+      q * (C : ℂ)⁻¹ * mul_inv_cancel₀ hω'
+  refine ⟨fun t => ?_, hI, hnorm, ?_⟩
+  · have d1 : deriv (phasorSignal q ω) = phasorSignal (Complex.I * ω * q) ω :=
+      funext fun t => (hasDerivAt_phasorSignal q ω t).deriv
+    have d2 : deriv (phasorSignal (Complex.I * ω * q) ω) =
+        phasorSignal (Complex.I * ω * (Complex.I * ω * q)) ω :=
+      funext fun t => (hasDerivAt_phasorSignal _ ω t).deriv
+    have hq' : (((-ω ^ 2 * L + 1 / C : ℝ) : ℂ) + ((ω * R : ℝ) : ℂ) * Complex.I) * q = V₀ := by
+      rw [← hq]
+      push_cast
+      ring
+    have hre := congrArg Complex.re hq'
+    have him := congrArg Complex.im hq'
+    simp only [Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im, Complex.ofReal_re,
+      Complex.ofReal_im, Complex.I_re, Complex.I_im] at hre him
+    rw [d1, d2, phasorSignal_eq, phasorSignal_eq, phasorSignal_eq]
+    simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re,
+      Complex.ofReal_im]
+    linear_combination cos (ω * t) * hre - sin (ω * t) * him
+  · rw [hI, norm_div, hnorm, Complex.norm_real, Real.norm_eq_abs]
+
+/-- **Derivation (the mean power of an AC circuit).** Let `ω ≠ 0`. The power
+`p = V₀ cos (ωt) I₀ cos (ωt - φ)` is `(V₀ I₀ / 2) (cos φ + cos (2ωt - φ))` at each time, and its
+mean over one period `2π / ω` is `P = (V₀ I₀ / 2) cos φ`. -/
+@[book "der:lac-power"]
+theorem lac_power {ω : ℝ} (hω : ω ≠ 0) (V₀ I₀ φ t₀ : ℝ) :
+    (∀ t, V₀ * cos (ω * t) * (I₀ * cos (ω * t - φ)) =
+        V₀ * I₀ / 2 * (cos φ + cos (2 * ω * t - φ))) ∧
+      ω / (2 * π) * ∫ t in t₀..t₀ + 2 * π / ω, V₀ * cos (ω * t) * (I₀ * cos (ω * t - φ)) =
+        V₀ * I₀ / 2 * cos φ := by
+  have hp : ∀ t, V₀ * cos (ω * t) * (I₀ * cos (ω * t - φ)) =
+      V₀ * I₀ / 2 * (cos φ + cos (2 * ω * t - φ)) := by
+    intro t
+    have e₁ : cos (2 * ω * t - φ) =
+        cos (ω * t) * cos (ω * t - φ) - sin (ω * t) * sin (ω * t - φ) := by
+      rw [show 2 * ω * t - φ = ω * t + (ω * t - φ) by ring, cos_add]
+    have e₂ : cos φ = cos (ω * t) * cos (ω * t - φ) + sin (ω * t) * sin (ω * t - φ) := by
+      rw [← cos_sub, sub_sub_cancel]
+    rw [e₁, e₂]
+    ring
+  refine ⟨hp, ?_⟩
+  have hb : 2 * ω * (t₀ + 2 * π / ω) - φ = (2 * ω * t₀ - φ) + 2 * π + 2 * π := by
+    field_simp
+    ring
+  have hc := intervalIntegral.integral_comp_mul_sub (fun u => cos u) (a := t₀)
+    (b := t₀ + 2 * π / ω) (mul_ne_zero two_ne_zero hω) φ
+  simp only [hb, integral_cos, sin_add_two_pi, sub_self, smul_zero] at hc
+  simp only [hp]
+  have hi : IntervalIntegrable (fun t => cos (2 * ω * t - φ)) MeasureTheory.volume t₀
+      (t₀ + 2 * π / ω) :=
+    (by fun_prop : Continuous fun t => cos (2 * ω * t - φ)).intervalIntegrable _ _
+  rw [intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_add intervalIntegrable_const hi, hc, intervalIntegral.integral_const,
+    smul_eq_mul]
+  field_simp
+  ring
 
 end Physics3.E1
