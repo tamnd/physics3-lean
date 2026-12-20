@@ -20,6 +20,8 @@ The package is `Physics3`. It has one library for Core and will have one library
 | --- | --- | --- | --- |
 | `Physics3Core` | `Physics3.Core`, `Physics3/Core/` | `Physics3` | What two or more volumes need. It imports only Lean, Mathlib and Physlib. |
 | `M1` | `Physics3.M1`, `Physics3/M1/` | `Physics3.M1` | M1 Mechanics, one file for each chapter with Lean boxes |
+| `M2` | `Physics3.M2`, `Physics3/M2/` | `Physics3.M2` | M2 Oscillations and Waves, one file for each chapter with Lean boxes |
+| `E1` | `Physics3.E1`, `Physics3/E1/` | `Physics3.E1` | E1 Electricity and Magnetism, one file for each chapter with Lean boxes |
 | `Physics3Test` | `Physics3Test`, `Physics3Test/` | `Physics3Test` | The tests: the attribute `book`, the golden fixture of `bookexport`, and a tie to Physlib |
 
 `volumes.json` lists all 181 volumes of the roadmap of the handbook, with their shelf, level and prerequisites. A volume gets its library `Physics3.<code>` (folder `Physics3/<code>/`, namespace `Physics3.<code>`) with its first chapter. A volume imports only Mathlib, Physlib, `Physics3.Core` and the volumes that the roadmap names as its prerequisites. The libraries `Exercises` and `Solutions` come with the first volume that has exercises, as in math3-lean.

@@ -2,6 +2,16 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## Unreleased
+
+### Added
+
+- The libraries `M2` and `E1`, with their roots in `defaultRoots` of `bookexport` and `checkaxioms`, in `scripts/ci.sh` and in `defaultTargets` (with `M1`).
+- M2 chapter 1: the energy `m ẋ² / 2 + k x² / 2` of a motion with `m ẍ = -k x` is constant, one start gives one motion for `m > 0` and `k > 0`, and the means of `cos² (ω₀ t - φ)` and `sin² (ω₀ t - φ)` over one period are `1 / 2`.
+- M2 chapter 2: `C e^{s t}` with `C ≠ 0` solves `ẍ + γ ẋ + ω₀² x = 0` exactly when `s² + γ s + ω₀² = 0`, `(C + D t) e^{-ω₀ t}` solves the equation at critical damping, and the energy of a damped motion has the rate `-b ẋ² ≤ 0`.
+- M2 chapter 10: with `ω = v k` the phase and group velocities are `v` and a packet keeps its shape, the frequencies `f_n = n (v / 2L) √(1 + B n²)` of a stiff string and their ratio `f_n / (n f_1)`, the rule `v_g = a v_p` for `ω = c k^a` with `v_g = v_p / 2` for gravity waves, and the half-angle `sin θ_K = 1 / 3` of the Kelvin wake.
+- E1 chapter 11: the current `I(t) = (ℰ / R) (1 - e^{-t/τ})` is the one solution of `L dI/dt + R I = ℰ` with `I(0) = 0`, the energy `L I² / 2` of a coil, and the charge `q₀ cos (ω₀ t)` with `ω₀ = 1 / √(L C)` of an LC circuit, with the constant energy `q₀² / (2C)`.
+
 ## v0.0.7 (2026-12-20)
 
 ### Added
