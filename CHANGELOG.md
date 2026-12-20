@@ -2,7 +2,7 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
-## Unreleased
+## v0.0.8 (2026-12-21)
 
 ### Added
 
