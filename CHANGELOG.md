@@ -2,6 +2,16 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.9 (2026-12-21)
+
+### Added
+
+- E1 chapter 10: a rod that coasts on rails through a resistor has the one speed `v₀ e^{-t/τ}` with `τ = m R / (B² l²)`, coasts the distance `v₀ τ`, and gives the heat `m v₀² / 2` (`der:far-coast`); with the other sign of Faraday's law the energy would grow from nothing. The induced field of a long solenoid is `(r / 2) dB/dt` inside and `(R² / (2r)) dB/dt` outside (`der:far-solenoid-e`). With no tie (equation and example labels): the power `F v = ℰ² / R = I² R` of the push on the rod, the emf `N B A ω sin ωt` of a generator with its RMS value, the ideal transformer, the line loss `P² R / V²`, and the integral `∫ z² / (z² + a²)⁵ dz = 5π / (128 a⁷)` of the magnet in a pipe.
+- E1 chapter 11: `|Z| ≥ R`, with equality exactly at `ω = 1 / √(L C)`, so the current amplitude is largest there (`der:lac-z-minimum`), and the mean of `cos² (ωt)` over one period is `1 / 2` (`der:lac-cos2-mean`).
+- E1 chapter 12: Gauss's law and the Ampère-Maxwell law hold exactly when `∇·D = ρ_f` and `∇×H = J_f + ∂D/∂t` (`der:mxw-matter`), and `c = 1 / √(ε₀ μ₀)` has the relative uncertainty `√(u_ε² + u_μ²) / 2` (`der:mxw-c-uncertainty`).
+- M2 chapter 3: the complex amplitude `x̃ = (F₀ / m) / (ω₀² - ω² + iγω)` gives the steady state of the driven damped oscillator (`der:rsn-complex-amplitude`). With no tie (equation labels): the mean power `(F₀² / 2m) γ ω² / ((ω₀² - ω²)² + γ² ω²)`, and the half-power frequencies with the difference `γ` and the product `ω₀²`.
+- M2 chapter 4: the energy of two coupled blocks is the sum of the energies of the normal modes (`der:cpl-mode-energy`), the stiffness matrix has the eigenvalues `k` and `k + 2 k_c` with the shapes `(1, 1)` and `(1, -1)` (`der:cpl-eigen`), two modes with different frequencies are orthogonal with the weight of the mass matrix (`der:cpl-orthogonal`), and the sum of two cosines is a product, the beats (`der:cpl-beat-sum`).
+
 ## v0.0.8 (2026-12-21)
 
 ### Added
