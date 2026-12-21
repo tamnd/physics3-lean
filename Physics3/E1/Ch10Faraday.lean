@@ -32,10 +32,10 @@ This module states and proves the Lean boxes of Chapter 10 of the volume E1.
 * The integral of the drag on a magnet in a pipe: `∫ u² / (1 + u²)⁵ du = 5π / 128` over the real
   line, and `∫ z² / (z² + a²)⁵ dz = 5π / (128 a⁷)` for `a > 0`.
 
-The results with an equation label of the book (`eq:`) or with the label of an example or an
-exercise have no `@[book]` attribute: only definitions, laws, models, derivations and theorems
-take a tie. Each declaration that carries a statement of the book has the attribute
-`@[book "<label>"]` with the label of the book.
+The line loss (in the estimate `est:far-grid`) and the pipe integral (in the exercise
+`exr:far-pipe-integral`) have no `@[book]` attribute: only definitions, laws, models, derivations
+and theorems take a tie here. Each declaration that carries a statement of the book has the
+attribute `@[book "<label>"]` with the label of the book.
 -/
 
 namespace Physics3.E1
@@ -175,19 +175,24 @@ theorem far_coast_wrong_sign {m R B l : ℝ} (hm : 0 < m) (hR : 0 < R) (hBl : B 
     have h2 : 0 < m * v₀ ^ 2 := by positivity
     nlinarith
 
-/-- The power of the push on the rod (`eq:far-rod-power`). With the emf `ℰ = B l v`, the current
-`I = ℰ / R` and the force `F = I l B`, `F v = B² l² v² / R = ℰ² / R = I² R`. -/
+/-- **Derivation (the power of the push).** With the emf `ℰ = B l v`, the current `I = ℰ / R`
+and the force `F = I l B`, the force is `F = B² l² v / R` (`eq:far-rod-force`), and the push does
+work at the rate `F v = B² l² v² / R = ℰ² / R = I² R` (`eq:far-rod-power`). -/
+@[book "der:far-rod-power"]
 theorem far_rod_power (B l v : ℝ) {R : ℝ} (hR : R ≠ 0) :
-    (B * l * v / R) * l * B * v = B ^ 2 * l ^ 2 * v ^ 2 / R ∧
+    (B * l * v / R) * l * B = B ^ 2 * l ^ 2 * v / R ∧
+      (B * l * v / R) * l * B * v = B ^ 2 * l ^ 2 * v ^ 2 / R ∧
       (B * l * v / R) * l * B * v = (B * l * v) ^ 2 / R ∧
       (B * l * v / R) * l * B * v = (B * l * v / R) ^ 2 * R := by
-  refine ⟨?_, ?_, ?_⟩ <;> field_simp
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp
 
 /-! ## The generator -/
 
-/-- The emf of a generator (`eq:far-generator`). A coil of `N` turns of area `A` turns at the rate
-`ω ≠ 0` in the field `B`, with the flux `Φ = N B A cos ωt`. Then `-dΦ/dt = N B A ω sin ωt`, its
-peak is `N B A ω`, and its RMS value over a period is `|N B A ω| / √2`. -/
+/-- **Derivation (the emf of a generator)**, `eq:far-generator`. A coil of `N` turns of area `A`
+turns at the rate `ω ≠ 0` in the field `B`, with the flux linkage `N B A cos ωt`. Then the emf
+`-dΦ/dt` is `N B A ω sin ωt`, its peak is `N B A ω`, and its RMS value over a period is
+`|N B A ω| / √2`. -/
+@[book "der:far-generator"]
 theorem far_generator (N B A : ℝ) {ω : ℝ} (hω : ω ≠ 0) (t₀ : ℝ) :
     (∀ t, HasDerivAt (fun s => N * B * A * cos (ω * s)) (-(N * B * A * ω * sin (ω * t))) t) ∧
     (∀ t, |N * B * A * ω * sin (ω * t)| ≤ |N * B * A * ω|) ∧
@@ -251,9 +256,11 @@ theorem far_solenoid_e (R : ℝ) {B : ℝ → ℝ} {B' t r : ℝ} (hB : HasDeriv
 
 /-! ## The transformer and the grid -/
 
-/-- The ideal transformer (`eq:far-transformer`). With one flux `Φ` through both coils, changing
-at the rate `Φ' ≠ 0`, `V_p = N_p Φ'` and `V_s = N_s Φ'` give `V_s / V_p = N_s / N_p`. With no loss,
-`V_p I_p = V_s I_s`, the currents have `I_s / I_p = N_p / N_s`. A constant flux gives `V_s = 0`. -/
+/-- **Derivation (the ratio of the voltages)**, `eq:far-transformer`. With one flux `Φ` through
+both coils, changing at the rate `Φ' ≠ 0`, `V_p = N_p Φ'` and `V_s = N_s Φ'` give
+`V_s / V_p = N_s / N_p`. With no loss, `V_p I_p = V_s I_s`, the currents have
+`I_s / I_p = N_p / N_s`. A constant flux gives `V_s = 0`. -/
+@[book "der:far-transformer"]
 theorem far_transformer {Np Ns Φ' Ip Is : ℝ} (hNp : Np ≠ 0) (hNs : Ns ≠ 0) (hΦ : Φ' ≠ 0)
     (hIp : Ip ≠ 0) (hP : Np * Φ' * Ip = Ns * Φ' * Is) :
     Ns * Φ' / (Np * Φ') = Ns / Np ∧ Is / Ip = Np / Ns ∧
