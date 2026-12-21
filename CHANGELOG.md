@@ -2,6 +2,12 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.14 (2026-12-21)
+
+### Added
+
+- E1 chapter 5: two spheres at the same potential have charges in proportion to their radii (`der:cap-two-spheres`); the potential of a charge and its image is zero on the plane and far away (`der:cap-image`); the capacitances `ε₀ A / d` of parallel plates (`der:cap-plates`) and `2π ε₀ l / ln (b / a)` of a coaxial cable (`der:cap-coax`); capacitors in parallel (`der:cap-parallel`) and in series (`der:cap-series`); the energy `Q² / (2C) = C V² / 2 = Q V / 2` (`der:cap-energy`) and the same energy from the field of a coaxial cable (`der:cap-coax-energy`); the force `Q² / (2 ε₀ A)` between the plates (`der:cap-force`); the bound charge `P · n` per area (`der:cap-bound-charge`); and the field `E₀ / (1 + χ_e)` in a dielectric slab (`der:cap-slab-field`).
+
 ## v0.0.13 (2026-12-21)
 
 ### Added
