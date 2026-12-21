@@ -5,6 +5,7 @@ Authors: Duc-Tam Nguyen
 -/
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.LinearAlgebra.CrossProduct
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Physics3.Core
@@ -19,6 +20,14 @@ This module states and proves the Lean boxes of Chapter 8 of the volume E1.
 * On the axis of a circular loop, the parts of the field across the axis add to zero, and the
   parts along the axis add to `μ₀ I R² / (2 (R² + z²)^{3/2})`.
 * Two parallel wires feel opposite forces, of size `μ₀ I₁ I₂ / (2π d)` per unit length.
+* The circulation of the field of a long wire is `μ₀ I` round the wire and `0` on a curve that
+  does not go round it.
+* Ampère's law gives the field `μ₀ I r / (2π a²)` inside a thick wire and `μ₀ I / (2π r)`
+  outside, and the field `μ₀ n I` inside a long solenoid.
+* The circulation round a small square, divided by its area, tends to `∂F_y/∂x - ∂F_x/∂y`.
+* The field `a × r / r³` of a current element has zero divergence away from the element.
+* Two coaxial coils give the most uniform field at the centre when their distance is `R`, and the
+  field there is `(4/5)^{3/2} μ₀ N I / R`.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -136,5 +145,168 @@ theorem bsv_parallel_force (μ₀ I₁ I₂ L d : ℝ) (hL : L ≠ 0) :
     ring
   · rw [div_eq_iff hL]
     ring
+
+/-- **Derivation (The circulation round a long wire).** On a circle of radius `r`, the field
+`μ₀ I / (2π r)` times the length `2π r` is `μ₀ I`. On any curve with the polar angle `φ t`, the
+step gives `B · dℓ = (μ₀ I / 2π) dφ`, and the integral is `μ₀ I / (2π)` times the change of
+`φ`. Once round the wire, `φ` grows by `2π` and the circulation is `μ₀ I`. On a curve that does
+not go round the wire, `φ` comes back to its start and the circulation is zero. -/
+@[book "der:bsv-ampere-wire"]
+theorem bsv_ampere_wire {μ₀ I r a b : ℝ} {φ φ' : ℝ → ℝ} (hr : r ≠ 0)
+    (hφ : ∀ t ∈ Set.uIcc a b, HasDerivAt φ (φ' t) t)
+    (hi : IntervalIntegrable φ' MeasureTheory.volume a b) :
+    μ₀ * I / (2 * π * r) * (2 * π * r) = μ₀ * I ∧
+      (φ b = φ a + 2 * π → ∫ t in a..b, μ₀ * I / (2 * π) * φ' t = μ₀ * I) ∧
+      (φ b = φ a → ∫ t in a..b, μ₀ * I / (2 * π) * φ' t = 0) := by
+  have hint : ∫ t in a..b, μ₀ * I / (2 * π) * φ' t = μ₀ * I / (2 * π) * (φ b - φ a) := by
+    rw [intervalIntegral.integral_const_mul, intervalIntegral.integral_eq_sub_of_hasDerivAt hφ hi]
+  refine ⟨div_mul_cancel₀ _ (mul_ne_zero (by positivity) hr), fun h => ?_, fun h => ?_⟩
+  · rw [hint, h, add_sub_cancel_left, div_mul_cancel₀ _ (by positivity)]
+  · rw [hint, h, sub_self, mul_zero]
+
+/-- **Derivation (The field inside and outside a thick wire).** Let `a ≠ 0` and `r ≠ 0`. The
+current density `I / (π a²)` gives the current `I r² / a²` through the disc of radius `r`. A circle
+of radius `r < a` with `B 2π r = μ₀ I r² / a²` has `B = μ₀ I r / (2π a²)`, and a circle of radius
+`r ≥ a` with `B 2π r = μ₀ I` has `B = μ₀ I / (2π r)`. -/
+@[book "der:bsv-thick-wire"]
+theorem bsv_thick_wire {μ₀ I a r B : ℝ} (ha : a ≠ 0) (hr : r ≠ 0) :
+    I / (π * a ^ 2) * (π * r ^ 2) = I * r ^ 2 / a ^ 2 ∧
+      (B * (2 * π * r) = μ₀ * (I * r ^ 2 / a ^ 2) → B = μ₀ * I * r / (2 * π * a ^ 2)) ∧
+      (B * (2 * π * r) = μ₀ * I → B = μ₀ * I / (2 * π * r)) := by
+  refine ⟨?_, fun h => ?_, fun h => ?_⟩
+  · field_simp
+  · rw [eq_div_iff (by positivity)]
+    apply mul_left_cancel₀ hr
+    calc r * (B * (2 * π * a ^ 2)) = a ^ 2 * (B * (2 * π * r)) := by ring
+      _ = r * (μ₀ * I * r) := by
+        rw [h]
+        field_simp
+  · rw [eq_div_iff (by positivity), h]
+
+/-- **Derivation (The field inside a long solenoid).** Let the field outside be the same at every
+distance and tend to zero far away. Then it is zero everywhere outside. A loop with the side `h`
+inside goes round `n h` turns, and `B h = μ₀ n h I` gives `B = μ₀ n I`. -/
+@[book "der:bsv-solenoid"]
+theorem bsv_solenoid {μ₀ n I h B : ℝ} {Bout : ℝ → ℝ} (hh : h ≠ 0) (hc : ∀ r s, Bout r = Bout s)
+    (hlim : Tendsto Bout atTop (𝓝 0)) (hB : B * h = μ₀ * (n * h) * I) :
+    (∀ r, Bout r = 0) ∧ B = μ₀ * n * I := by
+  refine ⟨fun r => tendsto_nhds_unique (tendsto_const_nhds.congr fun s => hc r s) hlim, ?_⟩
+  apply mul_right_cancel₀ hh
+  rw [hB]
+  ring
+
+/-- **Derivation (The curl in Cartesian coordinates).** Take the square with the sides `h` and the
+lower left corner at `(x, y)`, counterclockwise. The bottom, right, top and left sides give
+`F_x(x, y) h`, `F_y(x + h, y) h`, `-F_x(x, y + h) h` and `-F_y(x, y) h`. The sum divided by the
+area `h²` tends to `∂F_y/∂x - ∂F_x/∂y` as `h` tends to `0`. -/
+@[book "der:bsv-curl-square"]
+theorem bsv_curl_square {Fx Fy : ℝ → ℝ → ℝ} {x y ax ay : ℝ} (hx : HasDerivAt (fun t => Fy t y) ax x)
+    (hy : HasDerivAt (fun t => Fx x t) ay y) :
+    Tendsto (fun h => (Fx x y * h + Fy (x + h) y * h - Fx x (y + h) * h - Fy x y * h) / h ^ 2)
+      (𝓝[≠] 0) (𝓝 (ax - ay)) := by
+  refine (hx.tendsto_slope_zero.sub hy.tendsto_slope_zero).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with h hh
+  simp only [smul_eq_mul]
+  field_simp
+  ring
+
+/-- Let `f t > 0`, and let `f` have the derivative `2 t` at `t`. Then `c / √(f s)³` has the
+derivative `-3 t c / √(f t)⁵` at `t`. -/
+theorem hasDerivAt_const_div_sqrt_pow_three {f : ℝ → ℝ} {t : ℝ} (c : ℝ)
+    (hf : HasDerivAt f (2 * t) t) (h : 0 < f t) :
+    HasDerivAt (fun s => c / √(f s) ^ 3) (-3 * t * c / √(f t) ^ 5) t := by
+  have hr : √(f t) ≠ 0 := (Real.sqrt_pos.2 h).ne'
+  convert (hasDerivAt_const t c).div ((hf.sqrt h.ne').pow 3) (pow_ne_zero 3 hr) using 1
+  simp only [Pi.pow_apply]
+  field_simp
+  ring
+
+/-- **Derivation (The divergence of the magnetic field).** Let `r = √(x² + y² + z²) > 0`, let
+`a` be a constant vector, and let `G = (x, y, z) / r³`. The parts of `a × G`,
+`a₁ G_z - a₂ G_y`, `a₂ G_x - a₀ G_z` and `a₀ G_y - a₁ G_x`, have the derivatives along `x`, `y`
+and `z` given here, and these add to `0`. So `∇ · (a × G) = 0` away from the origin. -/
+@[book "der:bsv-div-b"]
+theorem bsv_div_b (a : Fin 3 → ℝ) {x y z : ℝ} (h : 0 < x ^ 2 + y ^ 2 + z ^ 2) :
+    HasDerivAt (fun s => a 1 * (z / √(s ^ 2 + y ^ 2 + z ^ 2) ^ 3) -
+        a 2 * (y / √(s ^ 2 + y ^ 2 + z ^ 2) ^ 3))
+      (a 1 * (-3 * x * z / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5) -
+        a 2 * (-3 * x * y / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5)) x ∧
+    HasDerivAt (fun s => a 2 * (x / √(x ^ 2 + s ^ 2 + z ^ 2) ^ 3) -
+        a 0 * (z / √(x ^ 2 + s ^ 2 + z ^ 2) ^ 3))
+      (a 2 * (-3 * y * x / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5) -
+        a 0 * (-3 * y * z / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5)) y ∧
+    HasDerivAt (fun s => a 0 * (y / √(x ^ 2 + y ^ 2 + s ^ 2) ^ 3) -
+        a 1 * (x / √(x ^ 2 + y ^ 2 + s ^ 2) ^ 3))
+      (a 0 * (-3 * z * y / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5) -
+        a 1 * (-3 * z * x / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5)) z ∧
+    a 1 * (-3 * x * z / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5) -
+        a 2 * (-3 * x * y / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5) +
+      (a 2 * (-3 * y * x / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5) -
+        a 0 * (-3 * y * z / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5)) +
+      (a 0 * (-3 * z * y / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5) -
+        a 1 * (-3 * z * x / √(x ^ 2 + y ^ 2 + z ^ 2) ^ 5)) = 0 := by
+  have hx : HasDerivAt (fun s => s ^ 2 + y ^ 2 + z ^ 2) (2 * x) x := by
+    simpa using ((hasDerivAt_pow 2 x).add_const (y ^ 2)).add_const (z ^ 2)
+  have hy : HasDerivAt (fun s => x ^ 2 + s ^ 2 + z ^ 2) (2 * y) y := by
+    simpa using ((hasDerivAt_pow 2 y).const_add (x ^ 2)).add_const (z ^ 2)
+  have hz : HasDerivAt (fun s => x ^ 2 + y ^ 2 + s ^ 2) (2 * z) z := by
+    simpa using (hasDerivAt_pow 2 z).const_add (x ^ 2 + y ^ 2)
+  refine ⟨?_, ?_, ?_, by ring⟩
+  · exact ((hasDerivAt_const_div_sqrt_pow_three z hx h).const_mul (a 1)).sub
+      ((hasDerivAt_const_div_sqrt_pow_three y hx h).const_mul (a 2))
+  · exact ((hasDerivAt_const_div_sqrt_pow_three x hy h).const_mul (a 2)).sub
+      ((hasDerivAt_const_div_sqrt_pow_three z hy h).const_mul (a 0))
+  · exact ((hasDerivAt_const_div_sqrt_pow_three y hz h).const_mul (a 0)).sub
+      ((hasDerivAt_const_div_sqrt_pow_three x hz h).const_mul (a 1))
+
+/-- Let `f t > 0`, and let `f` have the derivative `2 t` at `t`. Then `s / √(f s)⁵` has the
+derivative `(√(f t)² - 5 t²) / √(f t)⁷` at `t`. -/
+theorem hasDerivAt_div_sqrt_pow_five {f : ℝ → ℝ} {t : ℝ} (hf : HasDerivAt f (2 * t) t)
+    (h : 0 < f t) :
+    HasDerivAt (fun s => s / √(f s) ^ 5) ((√(f t) ^ 2 - 5 * t ^ 2) / √(f t) ^ 7) t := by
+  have hr : √(f t) ≠ 0 := (Real.sqrt_pos.2 h).ne'
+  convert (hasDerivAt_id' t).div ((hf.sqrt h.ne').pow 5) (pow_ne_zero 5 hr) using 1
+  simp only [Pi.pow_apply]
+  field_simp
+  ring
+
+/-- **Derivation (The Helmholtz condition).** Let `R > 0` and `f u = 1 / (R² + u²)^{3/2}`. Then
+`f' u = -3u / (R² + u²)^{5/2}` and `f'' u = 3 (4u² - R²) / (R² + u²)^{7/2}`. For `d > 0`,
+`f'' (d/2) = 0` exactly when `d = R`. With `d = R`, the field at the centre,
+`μ₀ N I R² / (R² + R²/4)^{3/2}`, is `(4/5)^{3/2} μ₀ N I / R`. -/
+@[book "der:bsv-helmholtz"]
+theorem bsv_helmholtz {R : ℝ} (hR : 0 < R) (u : ℝ) :
+    HasDerivAt (fun s => 1 / √(R ^ 2 + s ^ 2) ^ 3) (-3 * u / √(R ^ 2 + u ^ 2) ^ 5) u ∧
+      HasDerivAt (fun s => -3 * (s / √(R ^ 2 + s ^ 2) ^ 5))
+        (3 * (4 * u ^ 2 - R ^ 2) / √(R ^ 2 + u ^ 2) ^ 7) u ∧
+      (∀ d, 0 < d → (3 * (4 * (d / 2) ^ 2 - R ^ 2) / √(R ^ 2 + (d / 2) ^ 2) ^ 7 = 0 ↔ d = R)) ∧
+      ∀ μ₀ N I : ℝ, μ₀ * N * I * R ^ 2 / √(R ^ 2 + (R / 2) ^ 2) ^ 3 =
+        √(4 / 5) ^ 3 * (μ₀ * N * I / R) := by
+  have hs : ∀ s, 0 < R ^ 2 + s ^ 2 := fun s => by positivity
+  have hd : HasDerivAt (fun s => R ^ 2 + s ^ 2) (2 * u) u := by
+    simpa using (hasDerivAt_pow 2 u).const_add (R ^ 2)
+  refine ⟨?_, ?_, fun d hd0 => ?_, fun μ₀ N I => ?_⟩
+  · convert hasDerivAt_const_div_sqrt_pow_three 1 hd (hs u) using 1
+    ring
+  · convert (hasDerivAt_div_sqrt_pow_five hd (hs u)).const_mul (-3) using 1
+    rw [Real.sq_sqrt (hs u).le]
+    ring
+  · have hr : √(R ^ 2 + (d / 2) ^ 2) ≠ 0 := (Real.sqrt_pos.2 (hs _)).ne'
+    rw [div_eq_zero_iff, or_iff_left (pow_ne_zero 7 hr)]
+    constructor
+    · intro h
+      have h2 : (d - R) * (d + R) = 0 := by linear_combination h / 3
+      rcases mul_eq_zero.1 h2 with h3 | h3 <;> linarith
+    · rintro rfl
+      ring
+  · have e : √(R ^ 2 + (R / 2) ^ 2) = R / 2 * √5 := by
+      rw [show R ^ 2 + (R / 2) ^ 2 = (R / 2) ^ 2 * 5 by ring, Real.sqrt_mul (sq_nonneg _),
+        Real.sqrt_sq (by positivity)]
+    have h4 : √(4 / 5 : ℝ) = 2 / √5 := by
+      rw [Real.sqrt_div' 4 (by norm_num : (0 : ℝ) ≤ 5),
+        show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    have h5 : √(5 : ℝ) ≠ 0 := by positivity
+    rw [e, h4]
+    field_simp
 
 end Physics3.E1

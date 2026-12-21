@@ -9,6 +9,7 @@ import Physics3.E1.Ch04Potential
 import Physics3.E1.Ch05Capacitors
 import Physics3.E1.Ch07MagneticField
 import Physics3.E1.Ch08SourcesOfField
+import Physics3.E1.Ch09MagnetismInMatter
 import Physics3.E1.Ch10Faraday
 import Physics3.E1.Ch11Inductance
 import Physics3.E1.Ch12Maxwell
