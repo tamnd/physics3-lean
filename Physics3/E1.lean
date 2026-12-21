@@ -5,6 +5,7 @@ Authors: Duc-Tam Nguyen
 -/
 import Physics3.E1.Ch02ElectricField
 import Physics3.E1.Ch03Gauss
+import Physics3.E1.Ch04Potential
 import Physics3.E1.Ch10Faraday
 import Physics3.E1.Ch11Inductance
 import Physics3.E1.Ch12Maxwell

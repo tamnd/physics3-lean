@@ -2,6 +2,13 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.13 (2026-12-21)
+
+### Added
+
+- E1 chapter 3: the flux out of a small cube, divided by its volume, tends to `∂E_x/∂x + ∂E_y/∂y + ∂E_z/∂z` (`der:gau-div-cartesian`); Gauss's law for small surfaces gives `∇·E = ρ / ε₀` (`der:gau-differential`); the flux out of a thin spherical shell, divided by its volume, tends to `(1/r²) d(r² E_r)/dr`, and the inverse square field has zero divergence away from the origin (`der:gau-div-spherical`).
+- E1 chapter 4: the work `k q Q (1/r_A - 1/r_B)` of the force of a point charge (`der:pot-path-independence`); the partial derivatives of `k q / r`, which give the field of a point charge (`der:pot-point-field`); the potentials `k Q / √(z² + R²)` on the axis of a ring (`der:pot-ring`) and `2π k σ (√(z² + R²) - z)` on the axis of a disc (`der:pot-disc`); the energy `(3/5) k Q² / R` of a uniformly charged ball (`der:pot-ball-energy`); and Poisson's equation from `E = -∇V` (`der:pot-poisson`).
+
 ## v0.0.12 (2026-12-21)
 
 ### Added
