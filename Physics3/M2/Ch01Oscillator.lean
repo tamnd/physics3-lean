@@ -15,6 +15,9 @@ This module states and proves the Lean boxes of Chapter 1 of the volume M2.
 * Two motions with `m ẍ = -k x`, `m > 0` and `k > 0` that start at the same position with the
   same velocity are the same motion.
 * Over one period, the mean of `cos² (ω₀ t - φ)` and the mean of `sin² (ω₀ t - φ)` are `1 / 2`.
+* A body on a vertical spring, `m ÿ = -k y - m g`, moved by `m g / k`, obeys `m ẍ = -k x`.
+* A uniform spring of mass `m_s` whose lower end moves at `v` has the kinetic energy
+  `(m_s / 3) v² / 2`.
 
 A motion on a line is a `Motion ℝ` of M1 Chapter 3, and `m ẍ = -k x` is Newton's second law
 `SecondLaw` with the force `-k x`.
@@ -108,5 +111,43 @@ theorem sho_means {ω₀ : ℝ} (hω : ω₀ ≠ 0) (φ t₀ : ℝ) :
     smul_eq_mul] at hc hs
   rw [hc, hs]
   constructor <;> field_simp <;> ring
+
+/-- The motion `M` moved by the constant `c`: the position `r + c`, with the same velocity and the
+same acceleration. -/
+def shiftMotion (M : Motion ℝ) (c : ℝ) : Motion ℝ where
+  r t := M.r t + c
+  v := M.v
+  a := M.a
+  hasDerivAt_r t := (M.hasDerivAt_r t).add_const c
+  hasDerivAt_v := M.hasDerivAt_v
+
+/-- **Derivation (a body on a vertical spring).** Let `k ≠ 0`, and let the motion `y` obey
+`m ÿ = -k y - m g`. The force is zero at `y_eq = -m g / k`, and the position `x = y - y_eq`,
+that is `y + m g / k`, obeys `m ẍ = -k x`. -/
+@[book "der:sho-hanging"]
+theorem sho_hanging (M : Motion ℝ) {m k : ℝ} (hk : k ≠ 0) (g : ℝ)
+    (h : M.SecondLaw m fun t => -k * M.r t - m * g) :
+    -k * (-(m * g / k)) - m * g = 0 ∧
+      (shiftMotion M (m * g / k)).SecondLaw m fun t => -k * (shiftMotion M (m * g / k)).r t := by
+  have hc : k * (m * g / k) = m * g := by field_simp
+  refine ⟨by linear_combination hc, fun t => ?_⟩
+  have e : -k * M.r t - m * g = m * M.a t := h t
+  change -k * (M.r t + m * g / k) = m * M.a t
+  linear_combination e - hc
+
+/-- **Derivation (the effective mass of a spring).** A uniform spring of the length `ℓ ≠ 0` and
+the mass `m_s` has the mass `(m_s / ℓ) ds` on a piece `ds` at `s`. When its lower end moves at the
+speed `v`, that piece moves at `(s / ℓ) v`, and the kinetic energy of the spring is
+`∫₀^ℓ (1 / 2) (m_s / ℓ) ((s / ℓ) v)² ds = (1 / 2) (m_s / 3) v²`. -/
+@[book "der:sho-spring-mass"]
+theorem sho_spring_mass {ℓ : ℝ} (hℓ : ℓ ≠ 0) (ms v : ℝ) :
+    ∫ s in (0 : ℝ)..ℓ, 1 / 2 * (ms / ℓ) * (s / ℓ * v) ^ 2 = 1 / 2 * (ms / 3) * v ^ 2 := by
+  have e : ∀ s : ℝ, 1 / 2 * (ms / ℓ) * (s / ℓ * v) ^ 2 = ms * v ^ 2 / (2 * ℓ ^ 3) * s ^ 2 :=
+    fun s => by ring
+  simp only [e]
+  rw [intervalIntegral.integral_const_mul, integral_pow]
+  push_cast
+  field_simp
+  ring
 
 end Physics3.M2

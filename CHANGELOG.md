@@ -2,6 +2,14 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.11 (2026-12-21)
+
+### Added
+
+- M2 chapter 1: a body on a vertical spring, `m ÿ = -k y - m g`, moved by `m g / k`, obeys `m ẍ = -k x` (`der:sho-hanging`), and a uniform spring of mass `m_s` whose end moves at `v` has the kinetic energy `(m_s / 3) v² / 2` (`der:sho-spring-mass`).
+- M2 chapter 6: the second difference `(f(x + a) - 2 f(x) + f(x - a)) / a²` tends to `f''(x)` (`der:weq-continuum`), and the solution `f(x - v t) + g(x + v t)` from the shape `y₀` and the velocity `u₀` at the start is d'Alembert's formula (`der:weq-initial`).
+- M2 chapter 7: the energy of a string element, with `√(1 + ε) ≤ 1 + ε / 2` and an error at most `ε² / 8`, and equal kinetic and potential energy in a travelling wave (`der:trw-energy`); the power `-F_T y_x y_t` with its mean `μ v ω² A² / 2` for a harmonic wave (`der:trw-power`); the impedance `F_T / v = √(F_T μ) = μ v` (`der:trw-impedance`); the coefficients `R` and `T` at a join, with `1 + R = T` and `R² + (Z₂ / Z₁) T² = 1` (`der:trw-join`); and the quarter-wave layer with `Z₂ = √(Z₁ Z₃)`, whose reflections sum to zero (`der:trw-quarter`).
+
 ## v0.0.10 (2026-12-21)
 
 ### Added
