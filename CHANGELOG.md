@@ -2,6 +2,13 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.12 (2026-12-21)
+
+### Added
+
+- E1 chapter 2: the field on the axis of a dipole, `2 k q z d / (z² - d²/4)²`, is `2 k p / z³` times a factor that tends to `1` (`der:efl-dipole-axis`), and the field on the bisector, `k p / r³`, is `k p / y³` times a factor that tends to `1` (`der:efl-dipole-bisector`); the field of a rod on its bisector, `k λ L / (x √(x² + L²/4))` (`der:efl-rod`); the field on the axis of a ring, `k Q z / r³`, where the parts across the axis add to zero (`der:efl-ring`); the field on the axis of a disc, `2π k σ (1 - z / √(z² + R²))` (`der:efl-disc`); the parabola `y = q E x² / (2 m v₀²)` and the angle `tan θ = q E l / (m v₀²)` of a charge in a uniform field (`der:efl-parabola`); and the torque `p E sin θ = |p × E|` on a dipole (`der:efl-dipole-torque`).
+- E1 chapter 3: the flux `q / ε₀` of a point charge through a sphere (`der:gau-sphere-flux`), and the step from Gauss's law to the field for a charged shell (`der:gau-shell`), a long line (`der:gau-line`), a large plane (`der:gau-plane`) and the surface of a conductor (`der:gau-conductor-surface`).
+
 ## v0.0.11 (2026-12-21)
 
 ### Added
