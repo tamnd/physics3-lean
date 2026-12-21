@@ -2,6 +2,13 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.15 (2026-12-21)
+
+### Added
+
+- E1 chapter 7: the magnetic force `q (v × B)` does no work, since `q (v × B) · v = 0` (`der:mag-no-work`); in the field `B ẑ` the circle with `r = v / ω` solves the equations of motion (`der:mag-circle`); the force on the carriers of a piece of wire is `I (dℓ × B)` (`der:mag-wire-force`); the torque `I a b B sin θ` on a rectangular loop (`der:mag-loop-torque`); and the Hall voltage `I B / (n q h)` (`der:mag-hall-voltage`).
+- E1 chapter 8: the field `μ₀ I (sin β₂ - sin β₁) / (4π x)` of a straight piece of wire (`der:bsv-finite-wire`), which tends to `μ₀ I / (2π r)` for a long wire (`der:bsv-long-wire`); the field `μ₀ I R² / (2 (R² + z²)^{3/2})` on the axis of a circular loop (`der:bsv-loop-axis`); and the force `μ₀ I₁ I₂ / (2π d)` per unit length between two parallel wires (`der:bsv-parallel-force`).
+
 ## v0.0.14 (2026-12-21)
 
 ### Added
