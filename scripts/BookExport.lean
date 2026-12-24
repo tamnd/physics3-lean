@@ -136,7 +136,7 @@ def ppStatement (n : Name) : MetaM String := do
 
 /-- The root modules that `bookexport` imports when the command line names none. -/
 def defaultRoots : List Name :=
-  [`Physics3.Core, `Physics3.M1, `Physics3.M2, `Physics3.E1]
+  [`Physics3.Core, `Physics3.M1, `Physics3.M2, `Physics3.E1, `Physics3.T1]
 
 /-- The path of the source file of a module of the package, as `Physics3/M1/Ch12Orbits.lean`. -/
 def modulePath (m : Name) : String :=

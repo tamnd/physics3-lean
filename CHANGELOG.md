@@ -2,6 +2,19 @@
 
 All notable changes to physics3-lean are in this file. The versions follow the milestones of the handbook.
 
+## v0.0.16 (2026-12-24)
+
+### Added
+
+- The library `T1`, for the volume T1 Thermal Physics, with a tie for each of the 44 derivations of its text, in chapters 4 to 14. It imports only narrow modules of Mathlib.
+- T1 chapter 4: `C_p - C_V = n R` for an ideal gas (`der:cal-cp-cv`), and the products that stay the same on an adiabat (`der:cal-adiabat`).
+- T1 chapter 5: thermal resistances in series (`der:htr-series`), the contact temperature (`der:htr-contact`), Newton's law of cooling and its one solution (`der:htr-newton`), the linear form of the radiated flow with its relative error (`der:htr-linear`), the heat equation (`der:htr-heat-equation`), the wave of heat in the ground (`der:htr-ground`) and the arch that sinks in a slab (`der:htr-arch`).
+- T1 chapter 6: the efficiency of the Carnot cycle (`der:eng-carnot`) and of the Otto cycle (`der:eng-otto`) of an ideal gas.
+- T1 chapters 7 to 9: Kelvin's and Clausius's forms of the second law follow from each other (`der:sdl-equivalence`), the ratio of the heats as `φ(θ_c) / φ(θ_h)` (`der:sdl-ratio`), Clausius's inequality (`der:ent-clausius`) with the entropy as a function of the state (`der:ent-state-function`) and in a real change (`der:ent-increase`), the entropy of an ideal gas along any smooth path (`der:ent-ideal-gas`), the work lost for the entropy made (`der:ent-lost-work`), `K_hp = K_fr + 1` (`der:frg-plus-one`) and the first law for a steady flow (`der:frg-steady-flow`).
+- T1 chapters 10 and 11: the Legendre transform (`der:fre-legendre`), the change of the Helmholtz energy (`der:fre-df`), the four Maxwell relations from the symmetry of the second derivative (`der:mxr-maxwell`), the reciprocal and the cyclic rules (`der:mxr-cyclic`), the energy equation (`der:mxr-energy`), `C_p - C_V = T V α² / κ` (`der:mxr-cp-cv`) and the tension of a chain (`der:mxr-chain`).
+- T1 chapters 12 and 13: the Clapeyron equation (`der:phs-clapeyron`), the vapour pressure with a latent heat that falls in a line (`der:phs-cc-linear`), the flow to the lower chemical potential (`der:phs-flow`), the critical point of a gas of van der Waals (`der:rgs-critical`), the room that two hard balls take from each other (`der:rgs-pair`), the equal areas (`der:rgs-maxwell`) and the Joule-Thomson coefficient (`der:rgs-jt`).
+- T1 chapter 14: the multiplicity of coins (`der:stt-binomial`) and of an Einstein solid (`der:stt-einstein`), the temperature from the count (`der:stt-temperature`) and that of an Einstein solid (`der:stt-solid`), the Boltzmann factor (`der:stt-factor`), the constant of the distribution of Maxwell and Boltzmann (`der:stt-maxwell-boltzmann`), its three speeds (`der:stt-three-speeds`), the speeds in a plane (`der:stt-lab-plane`), the drum with grooves (`der:stt-selector`) and the intensity behind it (`der:stt-beam`).
+
 ## v0.0.15 (2026-12-21)
 
 ### Added
