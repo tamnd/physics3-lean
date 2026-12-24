@@ -44,8 +44,8 @@ abbrev Cycle : Type := ℝ × ℝ × ℝ
 the hot reservoir, turns all of it into work and does nothing else. -/
 def Kelvin (M : Set Cycle) : Prop := ∀ Q : ℝ, 0 < Q → (Q, 0, Q) ∉ M
 
-/-- Clausius's form of the second law for the possible cycles `M`: no cycle moves a heat `Q > 0` from
-the cold reservoir to the hot one and does nothing else. -/
+/-- Clausius's form of the second law for the possible cycles `M`: no cycle moves a heat `Q > 0`
+from the cold reservoir to the hot one and does nothing else. -/
 def Clausius (M : Set Cycle) : Prop := ∀ Q : ℝ, 0 < Q → (-Q, Q, 0) ∉ M
 
 /-- **Derivation (Kelvin and Clausius are equivalent).** Two machines can run side by side, so the

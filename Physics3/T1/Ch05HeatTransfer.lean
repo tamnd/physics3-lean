@@ -167,8 +167,8 @@ theorem htr_ground {T₀ a l ω D : ℝ} (hl : l ≠ 0) (hω : ω * l ^ 2 = 2 * 
   field_simp
   ring
 
-/-- **Derivation (an arch that sinks).** A slab of the thickness `d` has both faces at `T₀`. The arch
-`T(x, t) = T₀ + a sin (π x / d) e^{-t/τ}` is `T₀` at `x = 0` and at `x = d`. With
+/-- **Derivation (an arch that sinks).** A slab of the thickness `d` has both faces at `T₀`. The
+arch `T(x, t) = T₀ + a sin (π x / d) e^{-t/τ}` is `T₀` at `x = 0` and at `x = d`. With
 `τ = d² / (π² D)` it solves the heat equation `∂T/∂t = D ∂²T/∂x²` at every place and time. -/
 @[book "der:htr-arch"]
 theorem htr_arch {T₀ a d D τ : ℝ} (hd : d ≠ 0) (hD : D ≠ 0) (hτ : τ = d ^ 2 / (π ^ 2 * D))

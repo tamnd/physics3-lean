@@ -13,13 +13,14 @@ import Physics3.Core
 This module states and proves the Lean boxes of Chapter 8 of the volume T1.
 
 * Clausius's inequality from Kelvin's form of the second law, and what follows from it: the sum of
-  `δQ / T` is the same on all reversible paths, and `S_B - S_A` is at least the sum of a real change.
+  `δQ / T` is the same on all reversible paths, and `S_B - S_A` is at least the sum of a real
+  change.
 * Along any smooth path the integral of `dU / T + p dV / T` for an ideal gas is
   `C_V ln (T₂ / T₁) + n R ln (V₂ / V₁)`. It depends only on the two ends.
 * The work that a system gives out near surroundings at `T₀` is `(T₀ ΔS - ΔU) - T₀ S_made`.
 
-The first law, Kelvin's form of the second law, the energy `U = C_V T` and the ideal-gas law are assumptions of the statements. Lean
-checks the mathematics that follows from them.
+The first law, Kelvin's form of the second law, the energy `U = C_V T` and the ideal-gas law are
+assumptions of the statements. Lean checks the mathematics that follows from them.
 
 Each declaration that carries a statement of the book has the attribute `@[book "<label>"]` with
 the label of the book.
@@ -88,11 +89,11 @@ theorem ent_clausius {ι : Type*} (s : Finset ι) {Q Q₀ T : ι → ℝ} {T₀ 
   rw [← Finset.sum_congr rfl hC, ← Finset.sum_div, ← hW]
   exact div_nonpos_of_nonpos_of_nonneg hK hT₀.le
 
-/-- **Derivation (the sum does not depend on the path).** `Rev A B` are the reversible paths from the
-state `A` to the state `B`, and `I` is the sum of `δQ / T` on a path. A path run backward has the
-sum with the other sign. A path from `A` to `B` and a path from `B` to `A` make a reversible cycle,
-and the sum round it is zero. Then the sum is the same on any two reversible paths from `A` to
-`B`. -/
+/-- **Derivation (the sum does not depend on the path).** `Rev A B` are the reversible paths from
+the state `A` to the state `B`, and `I` is the sum of `δQ / T` on a path. A path run backward has
+the sum with the other sign. A path from `A` to `B` and a path from `B` to `A` make a reversible
+cycle, and the sum round it is zero. Then the sum is the same on any two reversible paths from `A`
+to `B`. -/
 @[book "der:ent-state-function"]
 theorem ent_state_function {State : Type*} {Rev : State → State → Type*}
     {I : ∀ {A B : State}, Rev A B → ℝ} {back : ∀ {A B : State}, Rev A B → Rev B A}
@@ -103,8 +104,8 @@ theorem ent_state_function {State : Type*} {Rev : State → State → Type*}
   rw [hback] at h
   linarith
 
-/-- **Derivation (entropy in a real change).** A system goes from the state `A` to the state `B` in a
-real process with the sum `I` of `δQ / T`. A reversible path brings it back, and its sum is
+/-- **Derivation (entropy in a real change).** A system goes from the state `A` to the state `B` in
+a real process with the sum `I` of `δQ / T`. A reversible path brings it back, and its sum is
 `S_A - S_B`. The two together are a cycle, and Clausius's inequality says that the whole sum is at
 most zero. So `S_B - S_A ≥ I`. When the process is reversible too, the whole sum is zero, and the
 two sides are equal. -/

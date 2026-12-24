@@ -190,13 +190,12 @@ theorem mxr_cp_cv {F S p : ℝ × ℝ → ℝ} {Vp : ℝ → ℝ} {T V V' Cp Cv 
   field_simp
   linear_combination (-V') * h3
 
-/-- **Derivation (the tension of a chain).** A chain of `N` links of the length `b` has `n` links along
-`+x` and `N - n` along `-x`, so its length is `L = n b - (N - n) b`. One more link along `+x`
-multiplies the count `N! / (n! (N - n)!)` by `(N - n + 1) / n`. For a long chain the book writes
-the logarithm of the factor of step `j` as `-2 (2 j - 1) / N`. With `n = N / 2 + m` the sum of the
-steps `1` to `m` is `-2 m² / N`, which is `-L² / (2 N b²)`. Then
-`S(L) = S₀ - k L² / (2 N b²)`, and with an energy that does not depend on `L` the tension is
-`f = -T dS/dL = k T L / (N b²)`. -/
+/-- **Derivation (the tension of a chain).** A chain of `N` links of the length `b` has `n` links
+along `+x` and `N - n` along `-x`, so its length is `L = n b - (N - n) b`. One more link along `+x`
+multiplies the count `N! / (n! (N - n)!)` by `(N - n + 1) / n`. For a long chain the book writes the
+logarithm of the factor of step `j` as `-2 (2 j - 1) / N`. With `n = N / 2 + m` the sum of the steps
+`1` to `m` is `-2 m² / N`, which is `-L² / (2 N b²)`. Then `S(L) = S₀ - k L² / (2 N b²)`, and with
+an energy that does not depend on `L` the tension is `f = -T dS/dL = k T L / (N b²)`. -/
 @[book "der:mxr-chain"]
 theorem mxr_chain {N b k T S₀ : ℝ} (hN : N ≠ 0) (hb : b ≠ 0) :
     (∀ m : ℝ, (N / 2 + m) * b - (N - (N / 2 + m)) * b = 2 * m * b) ∧
