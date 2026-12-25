@@ -6,6 +6,7 @@ Authors: Duc-Tam Nguyen
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Physics3.Core
 
