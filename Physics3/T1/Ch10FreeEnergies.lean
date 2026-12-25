@@ -35,8 +35,7 @@ theorem fre_legendre {f x : ℝ → ℝ} {m₀ x' : ℝ} (hx : HasDerivAt x x' m
       HasDerivAt (fun m => f (x m) - m * x m) (-x m₀) m₀ := by
   refine ⟨by ring, ?_⟩
   have h := (hf.comp m₀ hx).sub ((hasDerivAt_id' m₀).mul hx)
-  convert h using 1
-  ring
+  exact h.congr_deriv (by ring)
 
 /-- **Derivation (the change of the Helmholtz energy).** Along a path the energy changes as
 `dU = T dS - p dV`. Then `F = U - T S` changes as `dF = -S dT - p dV`. -/

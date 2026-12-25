@@ -3,6 +3,8 @@ Copyright (c) 2026 Duc-Tam Nguyen. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Duc-Tam Nguyen
 -/
+import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Data.Finsupp.Multiset
 import Mathlib.Data.Sym.Card
 import Mathlib.MeasureTheory.Integral.Gamma
@@ -67,8 +69,8 @@ theorem stt_solid {N q : ℕ} {T ε k : ℝ} (hN : 1 ≤ N) (hq : 0 < q) (hT : 0
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
   have hq' : (0 : ℝ) < q := by exact_mod_cast hq
   constructor
-  · have hc := Nat.succ_mul_choose_eq (q + N - 1) q
-    have e1 : (q + N - 1).succ = q + N := by omega
+  · have hc := Nat.add_one_mul_choose_eq (q + N - 1) q
+    have e1 : q + N - 1 + 1 = q + N := by omega
     have e2 : q + 1 + N - 1 = q + N := by omega
     rw [e1] at hc
     rw [e2]

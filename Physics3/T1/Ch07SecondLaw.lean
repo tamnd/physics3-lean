@@ -64,13 +64,11 @@ theorem sdl_equivalence {M : Set Cycle} {Qh Qc qc w : ℝ}
     have h := add _ hM _ (scale (Q / Qc) (by positivity) _ engine)
     refine hK ((Qh - Qc) * (Q / Qc)) (mul_pos (sub_pos.mpr hh) (by positivity)) ?_
     convert h using 1
-    ext <;> simp <;> field_simp
-    ring
+    ext <;> simp <;> field_simp <;> ring
   · intro hC Q hQ hM
     have h := add _ hM _ (scale (Q / w) (by positivity) _ fridge)
     refine hC (qc * (Q / w)) (by positivity) ?_
     convert h using 1
-    ext <;> simp <;> field_simp
-    ring
+    ext <;> simp <;> field_simp <;> ring
 
 end Physics3.T1

@@ -42,7 +42,7 @@ theorem hasDerivAt_vdwPressure {a b R T V : ℝ} (hb : V - b ≠ 0) (hV : V ≠ 
     HasDerivAt (vdwPressure a b R T) (vdwSlope a b R T V) V := by
   have h := ((hasDerivAt_const V (R * T)).div ((hasDerivAt_id' V).sub_const b) hb).sub
     ((hasDerivAt_const V a).div (hasDerivAt_pow 2 V) (pow_ne_zero 2 hV))
-  convert h using 1
+  refine h.congr_deriv ?_
   unfold vdwSlope
   field_simp
   ring
@@ -52,7 +52,7 @@ theorem hasDerivAt_vdwSlope {a b R T V : ℝ} (hb : V - b ≠ 0) (hV : V ≠ 0) 
   have h := ((hasDerivAt_const V (-(R * T))).div (((hasDerivAt_id' V).sub_const b).fun_pow 2)
     (pow_ne_zero 2 hb)).add
     ((hasDerivAt_const V (2 * a)).div (hasDerivAt_pow 3 V) (pow_ne_zero 3 hV))
-  convert h using 1
+  refine h.congr_deriv ?_
   unfold vdwBend
   field_simp
   ring
@@ -83,7 +83,7 @@ theorem rgs_critical {a b R T V : ℝ} (ha : 0 < a) (hb : 0 < b) (hR : 0 < R) (h
       unfold vdwBend at h3
       field_simp at h3
       linarith
-    have e3 : a * (V - b) ^ 2 * (3 * b - V) = 0 := by linear_combination V * e1 - e2
+    have e3 : a * (V - b) ^ 2 * (3 * b - V) = 0 := by linear_combination e2 - V * e1
     have hVc : V = 3 * b := by
       have h4 := (mul_eq_zero.mp e3).resolve_left (mul_ne_zero ha.ne' (pow_ne_zero 2 hVb))
       linarith
@@ -134,16 +134,16 @@ theorem rgs_jt {G S V : ℝ × ℝ → ℝ} {θ : ℝ → ℝ} {T p μ Cp R : �
   have hG0 := hG.self_of_nhds
   have h1 := hCp.unique ((hasDerivAt_left hG0).add
     ((hasDerivAt_id' (θ p)).mul (hasDerivAt_left hS)))
-  have hpath := hθ.prodMk (hasDerivAt_id' p)
   have g1 : HasDerivAt (fun q => G (θ q, q)) (step (-S (θ p, p)) (V (θ p, p)) (μ, 1)) p :=
-    hG0.comp_hasDerivAt p hpath
-  have g2 : HasDerivAt (fun q => S (θ q, q)) ((-A') (μ, 1)) p := hS.comp_hasDerivAt p hpath
+    hasDerivAt_along (u := θ) (v := fun q => q) hG0 hθ (hasDerivAt_id' p)
+  have g2 : HasDerivAt (fun q => S (θ q, q)) ((-A') (μ, 1)) p :=
+    hasDerivAt_along (u := θ) (v := fun q => q) hS hθ (hasDerivAt_id' p)
   have h2 := (g1.add (hθ.mul g2)).unique
     ((hasDerivAt_const p (G (θ p, p) + θ p * S (θ p, p))).congr_of_eventuallyEq hH)
   have hsplit : A' (μ, 1) = μ * A' (1, 0) + A' (0, 1) := by
     have : ((μ, 1) : ℝ × ℝ) = μ • (1, 0) + (0, 1) := by simp
     rw [this, map_add, map_smul, smul_eq_mul]
-  simp only [step_apply, ContinuousLinearMap.neg_apply, hsplit, mul_one, mul_zero, add_zero,
+  simp only [step_apply, _root_.neg_apply, hsplit, mul_one, mul_zero, add_zero,
     one_mul] at h1 h2
   have key : μ = (θ p * V' (1, 0) - V (θ p, p)) / Cp := by
     rw [eq_div_iff hCp0, ← h]

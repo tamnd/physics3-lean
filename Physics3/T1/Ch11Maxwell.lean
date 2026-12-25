@@ -52,6 +52,12 @@ theorem hasDerivAt_right {f : ℝ × ℝ → ℝ} {L : ℝ × ℝ →L[ℝ] ℝ}
     (h : HasFDerivAt f L (x, y)) : HasDerivAt (fun t => f (x, t)) (L (0, 1)) y :=
   h.comp_hasDerivAt y ((hasDerivAt_const y x).prodMk (hasDerivAt_id' y))
 
+/-- The slope along a path `t ↦ (u(t), v(t))`. -/
+theorem hasDerivAt_along {f : ℝ × ℝ → ℝ} {L : ℝ × ℝ →L[ℝ] ℝ} {u v : ℝ → ℝ} {u' v' t : ℝ}
+    (h : HasFDerivAt f L (u t, v t)) (hu : HasDerivAt u u' t) (hv : HasDerivAt v v' t) :
+    HasDerivAt (fun s => f (u s, v s)) (L (u', v')) t :=
+  HasFDerivAt.comp_hasDerivAt (f := fun s => (u s, v s)) t h (hu.prodMk hv)
+
 /-- **The mixed slopes are equal.** Let `z` be twice continuously differentiable at a point, and
 let `dz = A dx + B dy` near it. Then `A` and `B` have derivatives at the point, and the slope of
 `A` along `y` is the slope of `B` along `x`. -/
@@ -62,9 +68,11 @@ theorem mixed {z A B : ℝ × ℝ → ℝ} {x : ℝ × ℝ} (hz : ContDiffAt ℝ
     ((hz.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)).hasFDerivAt
   have hs := (hz.isSymmSndFDerivAt (by simp)).eq (0, 1) (1, 0)
   have hA : A =ᶠ[𝓝 x] fun y => fderiv ℝ z y (1, 0) := hd.mono fun y hy => by
+    change A y = fderiv ℝ z y (1, 0)
     rw [hy.fderiv]
     simp
   have hB : B =ᶠ[𝓝 x] fun y => fderiv ℝ z y (0, 1) := hd.mono fun y hy => by
+    change B y = fderiv ℝ z y (0, 1)
     rw [hy.fderiv]
     simp
   exact ⟨_, _, (h2.clm_apply (hasFDerivAt_const _ x)).congr_of_eventuallyEq hA,
@@ -123,8 +131,8 @@ theorem mxr_cyclic {f : ℝ × ℝ → ℝ} {Xy X Y : ℝ → ℝ} {x₀ y₀ z�
     have h' := h.unique ((hasDerivAt_id' z₀).congr_of_eventuallyEq e1)
     simpa using h'
   have k2 : a * xy + b = 0 := by
-    have h := (h2 ▸ hf : HasFDerivAt f (step a b) (X y₀, y₀)).comp_hasDerivAt y₀
-      (hX.prodMk (hasDerivAt_id' y₀))
+    have hf' : HasFDerivAt f (step a b) (X y₀, y₀) := by rw [h2]; exact hf
+    have h := hasDerivAt_along (u := X) (v := fun y => y) hf' hX (hasDerivAt_id' y₀)
     have h' := h.unique ((hasDerivAt_const y₀ z₀).congr_of_eventuallyEq e2)
     simpa using h'
   have k3 : b * yz = 1 := by
@@ -184,11 +192,11 @@ theorem mxr_cp_cv {F S p : ℝ × ℝ → ℝ} {Vp : ℝ → ℝ} {T V V' Cp Cv 
   rw [(hasDerivAt_left hS).deriv] at hCv
   rw [h1.deriv] at hCp
   rw [hCp, hCv, hα, hκ]
-  simp only [ContinuousLinearMap.neg_apply] at *
+  simp only [_root_.neg_apply] at *
   rw [← h] at h3
   have hs' : B' (0, 1) ≠ 0 := fun h0 => hs (by rw [h0, neg_zero])
   field_simp
-  linear_combination (-V') * h3
+  linear_combination T * V' * h3
 
 /-- **Derivation (the tension of a chain).** A chain of `N` links of the length `b` has `n` links
 along `+x` and `N - n` along `-x`, so its length is `L = n b - (N - n) b`. One more link along `+x`
@@ -223,7 +231,6 @@ theorem mxr_chain {N b k T S₀ : ℝ} (hN : N ≠ 0) (hb : b ≠ 0) :
         ring
     rw [← Finset.sum_div, ← Finset.mul_sum, h]
     field_simp
-    ring
   · have h : HasDerivAt (fun L => S₀ - k * L ^ 2 / (2 * N * b ^ 2))
         (-(k * (2 * L) / (2 * N * b ^ 2))) L := by
       simpa using (((hasDerivAt_pow 2 L).const_mul k).div_const (2 * N * b ^ 2)).const_sub S₀
